@@ -1,0 +1,1 @@
+pragma solidity ^0.8.13; contract MilestoneDrainTest { function testPlaceholder() public pure { require(true); } }

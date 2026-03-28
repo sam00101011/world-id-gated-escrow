@@ -1,0 +1,20 @@
+{
+  "rank": 3,
+  "candidateId": "272ccb3a-bf35-44a2-a4e7-a8c4f584ac8b",
+  "category": "conditional-settlement",
+  "title": "incrementalmilestonedrain",
+  "usefulnessScore": 88,
+  "safetyScore": 84,
+  "livenessScore": 82,
+  "authenticityScore": 91,
+  "extensibilityScore": 72,
+  "practicalScore": 84,
+  "efficiencyScore": 7,
+  "runtimeBytecodeBytes": 2045,
+  "creationBytecodeBytes": 2910,
+  "propertyTestPassed": true,
+  "staticRiskTags": [],
+  "badges": [],
+  "sourcePath": "/Users/samuelzeller/conductor/mpp autocontract factory/vendor/idea-foundry/.data/bytecode-harness-v2/runs/748d24d1-0033-40b7-ac90-8c53efc7728c/candidates/272ccb3a-bf35-44a2-a4e7-a8c4f584ac8b/versions/v783ebd45-be24-4c8f-98fe-bea6a9127e35/src/MilestoneDrain.sol",
+  "judgeSummary": "Solid incremental escrow primitive with genuine hash-gated approval semantics. Bitmap state, fixed arrays, and O(1) approve() are disciplined. Reentrancy in refund() is handled correctly (zero portions before transfer, set bitmap to 0xFF). Weakness: 2045 runtime bytes is heavier than the design warrants — immutables plus 16 fixed storage slots inflate the footprint. No x402/agent-attestation hooks. Evidence is keccak256(abi.encode(bytes32)), a one-level hash that is trivially brute-forced for small preimage spaces; real deployments need stronger preimage discipline."
+}

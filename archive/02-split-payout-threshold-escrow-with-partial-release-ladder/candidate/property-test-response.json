@@ -1,0 +1,33 @@
+{
+  "status": 200,
+  "statusText": "OK",
+  "headers": {
+    "connection": "keep-alive",
+    "content-length": "5223",
+    "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+    "content-type": "application/json; charset=utf-8",
+    "cross-origin-opener-policy": "same-origin",
+    "cross-origin-resource-policy": "same-origin",
+    "date": "Wed, 25 Mar 2026 01:52:13 GMT",
+    "etag": "W/\"1467-aVZ85h1Ne/gyFx0IROkOSQis3ww\"",
+    "origin-agent-cluster": "?1",
+    "ratelimit-limit": "20",
+    "ratelimit-policy": "20;w=60",
+    "ratelimit-remaining": "16",
+    "ratelimit-reset": "24",
+    "referrer-policy": "no-referrer",
+    "strict-transport-security": "max-age=31536000; includeSubDomains",
+    "x-content-type-options": "nosniff",
+    "x-dns-prefetch-control": "off",
+    "x-download-options": "noopen",
+    "x-fallback": "false",
+    "x-frame-options": "SAMEORIGIN",
+    "x-permitted-cross-domain-policies": "none",
+    "x-provider": "vertex-claude",
+    "x-provider-request-id": "msg_vrtx_0122mz8vC1iXLUoruhcbZys4",
+    "x-xss-protection": "0"
+  },
+  "body": "{\"id\":\"chatcmpl-S0_Dw7JwCWL4ykEE6FIj5\",\"object\":\"chat.completion\",\"created\":1774403533,\"model\":\"claude-sonnet-4.6\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```json\\n{\\n  \\\"testContractName\\\": \\\"SplitEscrowTest\\\",\\n  \\\"rationale\\\": \\\"Four focused property tests cover the contract's core behavioral guarantees: (1) partial-split math correctness – verifying that settle distributes exactly score/100 of deposit to beneficiary and remainder to depositor with no wei lost; (2) pull-pattern isolation – confirming that settle never moves ETH itself and claimable balances are only realised on withdraw; (3) deadline-gated refund exclusivity – arbiter cannot settle after deadline and depositor gets full refund via refund(); (4) per-deal identity isolation – two escrows with different parameters produce distinct ids and settling one does not affect the other's claimable state. These four tests directly probe the four property signals flagged by static analysis.\\\",\\n  \\\"weakestAssumptions\\\": [\\n    \\\"score=0 gives beneficiaryAmt=0 and full amount to depositor – the contract relies on integer truncation (uint256(amt)*0/100 == 0) which holds but is worth asserting explicitly\\\",\\n    \\\"score=100 gives full amount to beneficiary and depositorAmt=0 – the subtraction amt-beneficiaryAmt must equal zero exactly\\\",\\n    \\\"The id collision guard (require escrows[id].amount==0) is bypassed if block.number advances between two otherwise identical deposits; tests use different block.number-sensitive parameters to avoid false collisions\\\",\\n    \\\"claimable is a single shared mapping so a malicious beneficiary who is also a depositor on another escrow accumulates across both; tests verify balances are additive but independent per address\\\"\\n  ],\\n  \\\"solidity\\\": \\\"// SPDX-License-Identifier: MIT\\\\npragma solidity ^0.8.13;\\\\n\\\\nimport \\\\\\\"../src/SplitEscrow.sol\\\\\\\";\\\\n\\\\ncontract Receiver {\\\\n    uint256 public received;\\\\n    receive() external payable { received += msg.value; }\\\\n}\\\\n\\\\ncontract SplitEscrowTest {\\\\n    SplitEscrow escrow;\\\\n    Receiver    beneficiary;\\\\n    Receiver    depositor;\\\\n    address     arbiter;\\\\n\\\\n    // ── helpers ──────────────────────────────────────────────────────────────\\\\n\\\\n    function _freshEscrow(uint8 score, uint64 deadline, uint128 deposit)\\\\n        internal\\\\n        returns (bytes32 id)\\\\n    {\\\\n        vm_deal(address(depositor), deposit);\\\\n        vm_prank(address(depositor));\\\\n        id = escrow.deposit{value: deposit}(\\\\n            address(beneficiary),\\\\n            arbiter,\\\\n            score,          // threshold (unused by settle, score is passed at settle time)\\\\n            deadline\\\\n        );\\\\n    }\\\\n\\\\n    // Minimal cheat-code shims (no forge-std)\\\\n    function vm_deal(address who, uint256 amt) internal {\\\\n        // Use low-level call to the Foundry VM cheatcode address\\\\n        (bool ok,) = address(0x7109709ECfa91a80626fF3989D68f67F5b1DD12D)\\\\n            .call(abi.encodeWithSignature(\\\\\\\"deal(address,uint256)\\\\\\\", who, amt));\\\\n        require(ok);\\\\n    }\\\\n    function vm_prank(address who) internal {\\\\n        (bool ok,) = address(0x7109709ECfa91a80626fF3989D68f67F5b1DD12D)\\\\n            .call(abi.encodeWithSignature(\\\\\\\"prank(address)\\\\\\\", who));\\\\n        require(ok);\\\\n    }\\\\n    function vm_warp(uint256 ts) internal {\\\\n        (bool ok,) = address(0x7109709ECfa91a80626fF3989D68f67F5b1DD12D)\\\\n            .call(abi.encodeWithSignature(\\\\\\\"warp(uint256)\\\\\\\", ts));\\\\n        require(ok);\\\\n    }\\\\n    function vm_roll(uint256 blk) internal {\\\\n        (bool ok,) = address(0x7109709ECfa91a80626fF3989D68f67F5b1DD12D)\\\\n            .call(abi.encodeWithSignature(\\\\\\\"roll(uint256)\\\\\\\", blk));\\\\n        require(ok);\\\\n    }\\\\n    function vm_expectRevert() internal {\\\\n        (bool ok,) = address(0x7109709ECfa91a80626fF3989D68f67F5b1DD12D)\\\\n            .call(abi.encodeWithSignature(\\\\\\\"expectRevert()\\\\\\\"));\\\\n        require(ok);\\\\n    }\\\\n\\\\n    // ── setUp ────────────────────────────────────────────────────────────────\\\\n\\\\n    function setUp() public {\\\\n        escrow      = new SplitEscrow();\\\\n        beneficiary = new Receiver();\\\\n        depositor   = new Receiver();\\\\n        arbiter     = address(0xAB);\\\\n    }\\\\n\\\\n    // ── test 1: partial-split math – no wei lost, correct proportions ────────\\\\n    //\\\\n    // For every score in {0, 1, 50, 99, 100} and a round deposit of 1000 wei:\\\\n    //   claimable[beneficiary] == deposit * score / 100  (integer division)\\\\n    //   claimable[depositor]   == deposit - claimable[beneficiary]\\\\n    //   sum == deposit  (no wei created or destroyed)\\\\n    function test_partialSplitMathNoWeiLost() public {\\\\n        uint8[5] memory scores = [0, 1, 50, 99,\"},\"logprobs\":null,\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tokens\":2222,\"completion_tokens\":1400,\"total_tokens\":3622,\"cache_read_tokens\":0,\"cache_write_tokens\":0}}",
+  "durationMs": 23974,
+  "timedOut": false
+}

@@ -1,0 +1,168 @@
+[
+  {
+    "rank": 1,
+    "candidateId": "1c3706dc-37af-4c23-95fb-53482a95644e",
+    "category": "conditional-settlement",
+    "title": "multirevealescrow",
+    "usefulnessScore": 82,
+    "safetyScore": 88,
+    "livenessScore": 85,
+    "authenticityScore": 90,
+    "extensibilityScore": 72,
+    "practicalScore": 75,
+    "efficiencyScore": 6,
+    "productScore": 78,
+    "runtimeBytecodeBytes": 2322,
+    "creationBytecodeBytes": 2350,
+    "propertyTestPassed": null,
+    "staticRiskTags": [],
+    "badges": [
+      "safest",
+      "most-extensible",
+      "pareto-frontier"
+    ],
+    "sourcePath": "/Users/samuelzeller/conductor/mpp autocontract factory/vendor/idea-foundry/.data/bytecode-harness-v2/runs/2c4d8e54-c9c1-43d9-9bd7-34acff342408/candidates/1c3706dc-37af-4c23-95fb-53482a95644e/versions/v86ab7388-9474-4737-851b-0b0e1b6924b9/src/MultiRevealEscrow.sol",
+    "judgeSummary": "Solid multi-deal hash-reveal escrow with correct isolation, deterministic deal IDs, safe low-level transfers, and clean settled-via-zero-amount pattern. All four critical properties satisfied. Main weakness: 2322 runtime bytes is 3× the hard ceiling of 760 and ~7× the preferred 320—the ABI encoding, public mapping getter, and event emissions bloat bytecode without proportional utility gain. No reentrancy guard needed (CEI followed), but beneficiary can be a contract that reverts, bricking cancel path indirectly. No partial-fill or top-up path.",
+    "productSummary": "Single deployed contract hosting unlimited concurrent hash-reveal escrows keyed by deterministic deal IDs. Payers deposit ETH against a committed hash; beneficiaries claim by revealing the preimage; payers cancel post-expiry. Clean isolation per deal. Natural fit for payment-for-secret marketplaces: decryption keys, API credentials, signed attestations. Bytecode is 3× the preferred ceiling, but logic is sound and commercially deployable as shared infrastructure with per-deal fees layered on top.",
+    "lineage": {
+      "kind": "challenger",
+      "parentTitle": "hashrevealescrow"
+    }
+  },
+  {
+    "rank": 2,
+    "candidateId": "54355989-0d0e-4865-a72f-80e8768acba7",
+    "category": "conditional-settlement",
+    "title": "CommitRevealWindowEscrow",
+    "usefulnessScore": 82,
+    "safetyScore": 88,
+    "livenessScore": 85,
+    "authenticityScore": 90,
+    "extensibilityScore": 70,
+    "practicalScore": 75,
+    "efficiencyScore": 7,
+    "productScore": 73,
+    "runtimeBytecodeBytes": 1961,
+    "creationBytecodeBytes": 1989,
+    "propertyTestPassed": null,
+    "staticRiskTags": [],
+    "badges": [
+      "pareto-frontier"
+    ],
+    "sourcePath": "/Users/samuelzeller/conductor/mpp autocontract factory/vendor/idea-foundry/.data/bytecode-harness-v2/runs/2c4d8e54-c9c1-43d9-9bd7-34acff342408/candidates/54355989-0d0e-4865-a72f-80e8768acba7/versions/vc3ec1154-c6cc-4cb9-a3cc-924575da678f/src/CommitRevealWindowEscrow.sol",
+    "judgeSummary": "Solid commit-reveal escrow with correct trust boundaries: four-slot state, keccak preimage check, safe call-based transfers, hard expiry, and clean delete-before-transfer ordering. Logic is sound and all critical paths (claim, reclaim, timeout) are present. Main penalty is bytecode bloat — 1961 bytes runtime vs. a 760-byte hard cap; the struct packing and custom errors add overhead without proportional utility gain. No oracle dependency, no stuck-funds risk, no reentrancy vector. Beneficiary cannot claim after expiry; depositor cannot reclaim before — both enforced correctly.",
+    "productSummary": "Commit-reveal escrow where payer withholds salt until off-chain delivery is confirmed, then beneficiary claims within a hard window or payer reclaims. Clean trust boundary: no oracle, no permanent lock, four-slot state. Natural fit for x402 receipt-gated payments and agent task settlement. Bytecode is 2.6× over target, limiting appeal as a minimal primitive, but logic is sound and all critical paths are present.",
+    "lineage": {
+      "kind": "challenger",
+      "parentTitle": "Rolling Window Escrow"
+    }
+  },
+  {
+    "rank": 3,
+    "candidateId": "f2863ffa-38f4-41fc-9572-5df7cfd8d9cb",
+    "category": "conditional-settlement",
+    "title": "thresholdgateddrain",
+    "usefulnessScore": 82,
+    "safetyScore": 88,
+    "livenessScore": 85,
+    "authenticityScore": 90,
+    "extensibilityScore": 62,
+    "practicalScore": 74,
+    "efficiencyScore": 6,
+    "productScore": 81,
+    "runtimeBytecodeBytes": 2074,
+    "creationBytecodeBytes": 2102,
+    "propertyTestPassed": null,
+    "staticRiskTags": [],
+    "badges": [
+      "most-productizable",
+      "pareto-frontier"
+    ],
+    "sourcePath": "/Users/samuelzeller/conductor/mpp autocontract factory/vendor/idea-foundry/.data/bytecode-harness-v2/runs/2c4d8e54-c9c1-43d9-9bd7-34acff342408/candidates/f2863ffa-38f4-41fc-9572-5df7cfd8d9cb/versions/v3a50a2f1-f759-4734-9d22-53ad65397552/src/ThresholdGatedDrain.sol",
+    "judgeSummary": "Solid, honest conditional-escrow primitive: three clean exit paths, per-deal arbiter, settled-flag-before-transfer reentrancy guard, and call()-based transfer. All four property signals satisfied. Main weaknesses: runtime is 2074 bytes against a 760-byte hard cap (2.7× overshoot), no msg.value overflow guard for uint128 truncation, and the arbiter cannot submit a failing score to trigger early refund—depositor must wait for deadline even on clear failure.",
+    "productSummary": "Single-condition escrow that releases funds to a beneficiary when a trusted arbiter submits a passing score, with automatic deadline refund. Clean three-path settlement: pay, refund, timeout. Fits x402 oracle-gated payment flows for audits, delivery verification, or agent task completion. No milestone arrays, no loops—one decisive gate. Arbiter cannot signal early failure, and bytecode runs 2.7× over target, but the core money-flow logic is sound and deployable.",
+    "lineage": {
+      "kind": "challenger",
+      "parentTitle": "incrementalmilestonedrain"
+    }
+  },
+  {
+    "rank": 4,
+    "candidateId": "5665671e-33b5-48db-a799-a7640750ddfc",
+    "category": "conditional-settlement",
+    "title": "hashlocktimeoutescrow",
+    "usefulnessScore": 82,
+    "safetyScore": 78,
+    "livenessScore": 88,
+    "authenticityScore": 90,
+    "extensibilityScore": 65,
+    "practicalScore": 72,
+    "efficiencyScore": 7,
+    "productScore": 73,
+    "runtimeBytecodeBytes": 1801,
+    "creationBytecodeBytes": 1829,
+    "propertyTestPassed": null,
+    "staticRiskTags": [],
+    "badges": [],
+    "sourcePath": "/Users/samuelzeller/conductor/mpp autocontract factory/vendor/idea-foundry/.data/bytecode-harness-v2/runs/2c4d8e54-c9c1-43d9-9bd7-34acff342408/candidates/5665671e-33b5-48db-a799-a7640750ddfc/versions/v48ff7e44-2a94-4a09-966e-dba064136c30/src/HashLockEscrow.sol",
+    "judgeSummary": "Genuine HTLC with all four required paths: deposit, claim, refund, and timeout. Collision-free escrow IDs, safe low-level transfers, and reentrancy guard via early `claimed=true`. Critically oversized at 1801 bytes runtime vs 760-byte hard cap — the Escrow struct stores depositor/payee/hash redundantly when they could be reconstructed from the ID or omitted. Claim path uses `abi.encode(preimage)` instead of `abi.encodePacked`, adding unnecessary padding. Functional and honest, but bytecode discipline fails the category target badly.",
+    "productSummary": "Single-contract HTLC escrow where agents lock ETH against a keccak256 preimage hash with block-height expiry. Payee claims by revealing a secret (decryption key, API token, delivery proof); depositor auto-reclaims after deadline. Collision-free escrow IDs support concurrent deals. Clean deposit/claim/refund paths with reentrancy guard. Oversized at 1801 bytes vs 760-byte target, but functionally complete. Natural fit for x402 conditional access and cross-agent atomic coordination.",
+    "lineage": null
+  },
+  {
+    "rank": 5,
+    "candidateId": "52404bc0-a5d7-4884-9216-f43a7cbc5188",
+    "category": "auction-allocation",
+    "title": "withdrawbidauction",
+    "usefulnessScore": 82,
+    "safetyScore": 78,
+    "livenessScore": 80,
+    "authenticityScore": 85,
+    "extensibilityScore": 60,
+    "practicalScore": 71,
+    "efficiencyScore": 9,
+    "productScore": 73,
+    "runtimeBytecodeBytes": 1516,
+    "creationBytecodeBytes": 1778,
+    "propertyTestPassed": null,
+    "staticRiskTags": [],
+    "badges": [
+      "smallest-valid",
+      "best-utility-per-byte",
+      "pareto-frontier"
+    ],
+    "sourcePath": "/Users/samuelzeller/conductor/mpp autocontract factory/vendor/idea-foundry/.data/bytecode-harness-v2/runs/2c4d8e54-c9c1-43d9-9bd7-34acff342408/candidates/52404bc0-a5d7-4884-9216-f43a7cbc5188/versions/vcfb701a5-5a2a-4c65-8a67-74073269e70d/src/WithdrawBidAuction.sol",
+    "judgeSummary": "Solid pull-withdrawal auction with correct close logic, atomic beneficiary payout, and no inline-refund DoS. All four required properties satisfied. Main weakness: 1516 bytes runtime vs 340-byte preferred target — 4.5× oversized for the category, earning zero bytecode bonus. The bid() re-entry via pending credit accumulation is clever but adds complexity. close() silently returns on zero bids rather than reverting, which is acceptable. No oracle, no loops. Functionally credible but bytecode discipline is poor.",
+    "productSummary": "Pull-withdrawal ascending auction with atomic beneficiary payout at close. Losers self-serve refunds via a pending map, eliminating inline-refund DoS. Fits access slot auctions, compute credit sales, or name registrations on Tempo/MPP. Functionally complete with correct close logic, but 1516-byte runtime is 4.5× oversized for the category and the beneficiary revert path has no fallback recovery, creating a permanent fund-lock risk.",
+    "lineage": {
+      "kind": "challenger",
+      "parentTitle": "timedopenbidauction"
+    }
+  },
+  {
+    "rank": 6,
+    "candidateId": "7a4174c9-fe29-489d-96f5-2f095fe9a482",
+    "category": "auction-allocation",
+    "title": "softcloseauction",
+    "usefulnessScore": 82,
+    "safetyScore": 78,
+    "livenessScore": 72,
+    "authenticityScore": 88,
+    "extensibilityScore": 60,
+    "practicalScore": 70,
+    "efficiencyScore": 7,
+    "productScore": 72,
+    "runtimeBytecodeBytes": 1994,
+    "creationBytecodeBytes": 2435,
+    "propertyTestPassed": null,
+    "staticRiskTags": [],
+    "badges": [],
+    "sourcePath": "/Users/samuelzeller/conductor/mpp autocontract factory/vendor/idea-foundry/.data/bytecode-harness-v2/runs/2c4d8e54-c9c1-43d9-9bd7-34acff342408/candidates/7a4174c9-fe29-489d-96f5-2f095fe9a482/versions/v21e03b7f-a3e3-4315-a389-3968f00f430b/src/SoftCloseAuction.sol",
+    "judgeSummary": "Genuine soft-close auction with correct overtime logic, pull-refund ledger, and direct beneficiary payout via call{value}. All four structural properties satisfied. Core logic is sound: reserve enforced, settled flag prevents double-payout, refund-before-update ordering is safe. Main weaknesses: bytecode is 2.6× the hard ceiling (1994 vs 780 bytes), settle() has no permissionless timeout guard beyond softDeadline (liveness depends on external caller), and a reverting beneficiary bricks settlement with no fallback. Single-auction slot limits reuse.",
+    "productSummary": "Anti-sniping ascending auction with soft-close overtime, pull-refund ledger, and direct beneficiary payout. Fits auctioned agent API slots, scarce compute capacity, or x402-gated access markets. Clean trust boundary: one auction, one beneficiary, trustless loser refunds. Reverting beneficiary is a real liveness risk. Bytecode is 2.6× ceiling, limiting deployment economics on constrained targets.",
+    "lineage": {
+      "kind": "challenger",
+      "parentTitle": "overtimebidextender"
+    }
+  }
+]

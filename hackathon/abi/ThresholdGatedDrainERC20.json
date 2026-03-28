@@ -1,0 +1,14 @@
+[
+  "function deposit(bytes32 id, address beneficiary, address arbiter, address operator, uint8 threshold, uint32 deadline, uint16 feeBps, uint96 amount) external",
+  "function score(address depositor, bytes32 id, uint8 value) external",
+  "function refund(bytes32 id) external",
+  "function withdraw() external",
+  "function withdrawTo(address recipient) external",
+  "function balanceOf(address account) external view returns (uint256)",
+  "function setOperatorRegistration(bool enabled) external",
+  "function paymentToken() external view returns (address)",
+  "event DealCreated(address indexed depositor, bytes32 indexed id, address beneficiary, address arbiter, address operator, uint96 amount, uint8 threshold, uint32 deadline, uint16 feeBps)",
+  "event DealScored(address indexed depositor, bytes32 indexed id, uint8 score, bool passed, uint256 beneficiaryAmount, uint256 operatorFee)",
+  "event DealRefunded(address indexed depositor, bytes32 indexed id, uint96 amount)",
+  "event Withdrawal(address indexed account, uint256 amount)"
+]

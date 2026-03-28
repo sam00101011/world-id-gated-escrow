@@ -1,0 +1,33 @@
+{
+  "status": 200,
+  "statusText": "OK",
+  "headers": {
+    "connection": "keep-alive",
+    "content-length": "1631",
+    "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+    "content-type": "application/json; charset=utf-8",
+    "cross-origin-opener-policy": "same-origin",
+    "cross-origin-resource-policy": "same-origin",
+    "date": "Wed, 25 Mar 2026 01:52:41 GMT",
+    "etag": "W/\"65f-X9JeZduUVSeHAUYRdipOeD+oogQ\"",
+    "origin-agent-cluster": "?1",
+    "ratelimit-limit": "20",
+    "ratelimit-policy": "20;w=60",
+    "ratelimit-remaining": "18",
+    "ratelimit-reset": "42",
+    "referrer-policy": "no-referrer",
+    "strict-transport-security": "max-age=31536000; includeSubDomains",
+    "x-content-type-options": "nosniff",
+    "x-dns-prefetch-control": "off",
+    "x-download-options": "noopen",
+    "x-fallback": "false",
+    "x-frame-options": "SAMEORIGIN",
+    "x-permitted-cross-domain-policies": "none",
+    "x-provider": "vertex-claude",
+    "x-provider-request-id": "msg_vrtx_018GVPTwMNT9WADArrgrLG8E",
+    "x-xss-protection": "0"
+  },
+  "body": "{\"id\":\"chatcmpl-0zqb4wvuie_uD6mz7eAI8\",\"object\":\"chat.completion\",\"created\":1774403561,\"model\":\"claude-sonnet-4.6\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```json\\n{\\n  \\\"usefulnessScore\\\": 82,\\n  \\\"safetyScore\\\": 88,\\n  \\\"livenessScore\\\": 85,\\n  \\\"authenticityScore\\\": 80,\\n  \\\"extensibilityScore\\\": 70,\\n  \\\"bytecodeDisciplineScore\\\": 28,\\n  \\\"judgeSummary\\\": \\\"Solid partial-payout escrow with correct pull-pattern, atomic split math, and deadline refund. All four property tests pass. The design is genuinely useful for reviewed-task economics. Critical weakness: 2309B runtime is 3× the hard cap of 760B—significant bloat from public mappings, packed struct overhead, and three events. The threshold field is stored but never enforced as a gate (score is arbiter-supplied freely). Single claimable mapping conflates multiple escrows, creating cross-escrow balance accumulation that is correct but opaque.\\\",\\n  \\\"strongestUseCase\\\": \\\"Freelance milestone payment where an arbiter scores partial completion and both parties atomically receive proportional ETH without reentrancy risk.\\\",\\n  \\\"criticalRisks\\\": [\\n    \\\"Runtime 2309B is 3× the 760B hard cap; bytecode discipline score severely penalized.\\\",\\n    \\\"Threshold parameter stored but never constrains arbiter's score input—arbiter can ignore it freely.\\\",\\n    \\\"Single claimable mapping accumulates across escrows; a griefing deposit can obscure accounting.\\\"\\n  ]\\n}\\n```\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":2569,\"completion_tokens\":340,\"total_tokens\":2909,\"cache_read_tokens\":0,\"cache_write_tokens\":0}}",
+  "durationMs": 9571,
+  "timedOut": false
+}

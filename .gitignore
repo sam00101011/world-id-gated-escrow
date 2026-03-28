@@ -1,0 +1,34 @@
+# macOS
+.DS_Store
+
+# Env files
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Dependencies
+node_modules/
+hackathon/node_modules/
+hackathon/web/node_modules/
+
+# Foundry
+cache/
+out/
+broadcast/
+
+# Frontend / build
+dist/
+coverage/
+*.tsbuildinfo
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Editor / local noise
+.vscode/
+.idea/

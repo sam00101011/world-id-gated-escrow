@@ -1,0 +1,80 @@
+[SYSTEM]
+You are a Foundry property-test author. Write a minimal plain-Solidity Foundry test file for the given contract. Do not use forge-std or external libraries. You may declare tiny mocks in the same file when necessary. Prioritize category-specific behavior checks over marketing claims. Focus on: has timeout, cancel, expiry, or refund logic so funds or rights do not get stuck forever; has an explicit beneficiary or payout path rather than trapping value; uses safer transfer semantics and checks outcomes instead of brittle assumptions; tracks escrow ids, channel ids, or per-deal identities instead of one mutable global slot. Return strict JSON only with testContractName, rationale, weakestAssumptions, solidity.
+
+[USER]
+{
+  "brief": "META_PROMPT1_RECONSTRUCTION: Optimize for originality and novelty. Think outside the box and use the tools of protocols to the limit. Prefer tiny, protocol-native designs over bloated feature bundles. Start from the smallest plausible bytecode footprint and only spend extra bytes when utility clearly improves. Judge real Solidity, validation evidence, and measured bytecode instead of pitches.\n\nDeployment target is Tempo/MPP, which is EVM compatible. Favor x402 receipts, agent attestations, manifest registries, auctioned access, and conditional settlement primitives.\n\nExplore primitives, small protocols, and hyperstructures in the same search field.\n\nPrefer a Bankr-backed operator workflow when running direct mode, but keep the contracts chain-portable.\n\nA/B bytecut drafting prompt test. Preserve the same user flow, trust boundaries, and monetizable product shape while shrinking bytecode. Use seeded descendants only as drafting candidates; do not run late constrained improvement passes.",
+  "category": "conditional-settlement",
+  "option": {
+    "id": "250f97cb-9775-4b8f-9ce3-f2f66585bff2",
+    "seedOrdinal": 0,
+    "title": "staged-milestone-drain",
+    "doesX": "Escrows a total amount split into two tranches at deposit time (tranche1Bps, remainder). Arbiter can release tranche 1 independently by submitting a mid-score, then release tranche 2 by submitting a final passing score, all before a single shared deadline. Depositor can cancel and reclaim any unreleased tranche after deadline. Each deal tracked by a unique ID; beneficiary is fixed at deposit.",
+    "usefulnessHypothesis": "Fixes the all-or-nothing payout weakness of thresholdgateddrain for multi-step agent tasks: partial delivery earns partial payment without requiring a second contract or re-deposit. Useful for long-running agent workflows, phased audits, and milestone-gated API access grants where early partial value should flow without waiting for full completion.",
+    "whyTiny": "Two release flags (tranche1Released, finalReleased) packed into one uint8 alongside the deal struct. Release logic is two independent if-branches sharing the same arbiter and deadline check. No loops. Tranche split computed once at deposit via bps multiply-and-divide. Estimated runtime ~510 bytes.",
+    "category": "conditional-settlement",
+    "lineage": {
+      "kind": "challenger",
+      "parentTitle": "thresholdgateddrain",
+      "parentContractName": null,
+      "parentJudgeSummary": null,
+      "parentStrongestUseCase": null,
+      "parentCriticalRisks": [],
+      "parentRuntimeBytecodeBytes": null
+    }
+  },
+  "contract": {
+    "title": "staged-milestone-drain",
+    "contractName": "StagedMilestoneDrain",
+    "sourceFileName": "StagedMilestoneDrain.sol",
+    "sourcePathHint": "../src/StagedMilestoneDrain.sol",
+    "source": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.13;\n\ncontract StagedMilestoneDrain {\n    struct Deal {\n        address depositor;\n        address beneficiary;\n        address arbiter;\n        uint96  tranche1;   // wei\n        uint96  tranche2;   // wei\n        uint40  deadline;\n        uint8   flags;      // bit0=t1released, bit1=t2released\n    }\n\n    mapping(bytes32 => Deal) public deals;\n\n    event Deposited(bytes32 indexed id, address indexed depositor, address indexed beneficiary, address arbiter, uint96 tranche1, uint96 tranche2, uint40 deadline);\n    event Released(bytes32 indexed id, uint8 tranche);\n    event Cancelled(bytes32 indexed id);\n\n    error BadDeal();\n    error NotArbiter();\n    error NotDepositor();\n    error DeadlinePassed();\n    error DeadlineNotPassed();\n    error AlreadyReleased();\n    error TransferFailed();\n\n    function deposit(\n        bytes32 id,\n        address beneficiary,\n        address arbiter,\n        uint16  tranche1Bps,\n        uint40  deadline\n    ) external payable {\n        if (deals[id].depositor != address(0)) revert BadDeal();\n        if (beneficiary == address(0) || arbiter == address(0)) revert BadDeal();\n        if (tranche1Bps == 0 || tranche1Bps >= 10000) revert BadDeal();\n        if (deadline <= block.timestamp) revert BadDeal();\n        uint256 total = msg.value;\n        if (total == 0) revert BadDeal();\n        uint96 t1 = uint96(total * tranche1Bps / 10000);\n        uint96 t2 = uint96(total) - t1;\n        deals[id] = Deal({\n            depositor:   msg.sender,\n            beneficiary: beneficiary,\n            arbiter:     arbiter,\n            tranche1:    t1,\n            tranche2:    t2,\n            deadline:    deadline,\n            flags:       0\n        });\n        emit Deposited(id, msg.sender, beneficiary, arbiter, t1, t2, deadline);\n    }\n\n    function release1(bytes32 id) external {\n        Deal storage d = deals[id];\n        if (d.arbiter != msg.sender) revert NotArbiter();\n        if (block.timestamp > d.deadline) revert DeadlinePassed();\n        if (d.flags & 1 != 0) revert AlreadyReleased();\n        d.flags |= 1;\n        _send(d.beneficiary, d.tranche1);\n        emit Released(id, 1);\n    }\n\n    function release2(bytes32 id) external {\n        Deal storage d = deals[id];\n        if (d.arbiter != msg.sender) revert NotArbiter();\n        if (block.timestamp > d.deadline) revert DeadlinePassed();\n        if (d.flags & 2 != 0) revert AlreadyReleased();\n        d.flags |= 2;\n        _send(d.beneficiary, d.tranche2);\n        emit Released(id, 2);\n    }\n\n    function cancel(bytes32 id) external {\n        Deal storage d = deals[id];\n        if (d.depositor != msg.sender) revert NotDepositor();\n        if (block.timestamp <= d.deadline) revert DeadlineNotPassed();\n        uint256 refund;\n        if (d.flags & 1 == 0) { refund += d.tranche1; d.flags |= 1; }\n        if (d.flags & 2 == 0) { refund += d.tranche2; d.flags |= 2; }\n        if (refund == 0) revert AlreadyReleased();\n        _send(d.depositor, refund);\n        emit Cancelled(id);\n    }\n\n    function _send(address to, uint256 amount) internal {\n        (bool ok,) = to.call{value: amount}(\"\");\n        if (!ok) revert TransferFailed();\n    }\n}",
+    "runtimeBytecodeBytes": 2666,
+    "creationBytecodeBytes": 2694
+  },
+  "staticAnalysis": {
+    "category": "conditional-settlement",
+    "expectedPropertyCoverageScore": 100,
+    "bytecodeBonusScore": 0,
+    "efficiencyScore": 0,
+    "bytecodeExpectationLabel": "oversized for the category",
+    "preferredRuntimeBytecodeBytes": 320,
+    "hardRuntimeBytecodeBytes": 760,
+    "nearEmpty": false,
+    "structuralGatePassed": true,
+    "structuralGateReasons": [],
+    "securityTheaterPenalty": 0,
+    "securityTheaterFindings": [],
+    "missingProperties": [],
+    "positiveSignals": [
+      "timeout or cancel path present",
+      "payout path present",
+      "safer call-based transfers present",
+      "per-deal identity present"
+    ],
+    "riskTags": [],
+    "propertySignals": [
+      {
+        "id": "timeout-cancel",
+        "description": "has timeout/cancel/refund logic",
+        "satisfied": true
+      },
+      {
+        "id": "payout-path",
+        "description": "routes value to a beneficiary",
+        "satisfied": true
+      },
+      {
+        "id": "safe-transfer",
+        "description": "uses safe transfer semantics",
+        "satisfied": true
+      },
+      {
+        "id": "escrow-identity",
+        "description": "tracks per-deal or per-channel identity",
+        "satisfied": true
+      }
+    ]
+  },
+  "guidance": "Prefer one or two tests that really matter. It is okay to prove a weakness by asserting unsafe behavior."
+}

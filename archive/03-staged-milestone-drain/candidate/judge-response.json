@@ -1,0 +1,33 @@
+{
+  "status": 200,
+  "statusText": "OK",
+  "headers": {
+    "connection": "keep-alive",
+    "content-length": "1590",
+    "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+    "content-type": "application/json; charset=utf-8",
+    "cross-origin-opener-policy": "same-origin",
+    "cross-origin-resource-policy": "same-origin",
+    "date": "Wed, 25 Mar 2026 00:49:22 GMT",
+    "etag": "W/\"636-hAE+nats9z7w6Nf6gRZLolWcigQ\"",
+    "origin-agent-cluster": "?1",
+    "ratelimit-limit": "20",
+    "ratelimit-policy": "20;w=60",
+    "ratelimit-remaining": "16",
+    "ratelimit-reset": "24",
+    "referrer-policy": "no-referrer",
+    "strict-transport-security": "max-age=31536000; includeSubDomains",
+    "x-content-type-options": "nosniff",
+    "x-dns-prefetch-control": "off",
+    "x-download-options": "noopen",
+    "x-fallback": "false",
+    "x-frame-options": "SAMEORIGIN",
+    "x-permitted-cross-domain-policies": "none",
+    "x-provider": "vertex-claude",
+    "x-provider-request-id": "msg_vrtx_01B8NdYYNg73h2XFmuyE7UaP",
+    "x-xss-protection": "0"
+  },
+  "body": "{\"id\":\"chatcmpl-UqFjx618ybuTmsAUuIQHa\",\"object\":\"chat.completion\",\"created\":1774399762,\"model\":\"claude-sonnet-4.6\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```json\\n{\\n  \\\"usefulnessScore\\\": 72,\\n  \\\"safetyScore\\\": 78,\\n  \\\"livenessScore\\\": 82,\\n  \\\"authenticityScore\\\": 80,\\n  \\\"extensibilityScore\\\": 60,\\n  \\\"bytecodeDisciplineScore\\\": 18,\\n  \\\"judgeSummary\\\": \\\"Solid two-tranche escrow with independent arbiter gates, depositor refund, and correct flag packing. All four property tests pass. Logic is clean and reentrancy risk is low (flags set before send). Critical failure: 2666 runtime bytes against a 760-byte hard cap—3.5× overshoot—earning zero bytecode bonus and a discipline penalty. No arbiter-score submission (the spec mentions mid-score/final-score but the contract just has release1/release2 with no score parameter), so the attestation story is theater.\\\",\\n  \\\"strongestUseCase\\\": \\\"Phased agent-task payment where an arbiter independently unlocks partial then final payment before a shared deadline without re-deposit.\\\",\\n  \\\"criticalRisks\\\": [\\n    \\\"2666-byte runtime is 3.5× the 760-byte hard cap; bytecode discipline score is near-zero.\\\",\\n    \\\"Arbiter is fixed at deposit with no dispute path; single point of collusion or key loss freezes funds.\\\",\\n    \\\"No score parameter on release calls; spec's attestation/mid-score story is unimplemented theater.\\\"\\n  ]\\n}\\n```\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":2840,\"completion_tokens\":348,\"total_tokens\":3188,\"cache_read_tokens\":0,\"cache_write_tokens\":0}}",
+  "durationMs": 12832,
+  "timedOut": false
+}

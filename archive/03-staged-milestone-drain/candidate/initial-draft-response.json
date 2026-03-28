@@ -1,0 +1,33 @@
+{
+  "status": 200,
+  "statusText": "OK",
+  "headers": {
+    "connection": "keep-alive",
+    "content-length": "4311",
+    "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+    "content-type": "application/json; charset=utf-8",
+    "cross-origin-opener-policy": "same-origin",
+    "cross-origin-resource-policy": "same-origin",
+    "date": "Wed, 25 Mar 2026 00:41:51 GMT",
+    "etag": "W/\"10d7-5y6UM498nXWRkX0WsE9T17FVFMY\"",
+    "origin-agent-cluster": "?1",
+    "ratelimit-limit": "20",
+    "ratelimit-policy": "20;w=60",
+    "ratelimit-remaining": "19",
+    "ratelimit-reset": "60",
+    "referrer-policy": "no-referrer",
+    "strict-transport-security": "max-age=31536000; includeSubDomains",
+    "x-content-type-options": "nosniff",
+    "x-dns-prefetch-control": "off",
+    "x-download-options": "noopen",
+    "x-fallback": "false",
+    "x-frame-options": "SAMEORIGIN",
+    "x-permitted-cross-domain-policies": "none",
+    "x-provider": "vertex-claude",
+    "x-provider-request-id": "msg_vrtx_013AquZMYEcYF2kcuXpD6Srf",
+    "x-xss-protection": "0"
+  },
+  "body": "{\"id\":\"chatcmpl-VXZlVlTU3fwuS1Y10Co8H\",\"object\":\"chat.completion\",\"created\":1774399311,\"model\":\"claude-sonnet-4.6\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```json\\n{\\n  \\\"title\\\": \\\"staged-milestone-drain\\\",\\n  \\\"contractName\\\": \\\"StagedMilestoneDrain\\\",\\n  \\\"rationale\\\": \\\"Two-tranche escrow with independent arbiter release gates and depositor refund after deadline. Deal struct packs flags+deadline into minimal slots. Tranche1 computed once at deposit via bps. Two write paths (release1, release2) share arbiter+deadline guard. One cancel path for depositor post-deadline. No getters, no string errors, no loops. Custom errors only. Events for offchain reconstruction of deal state.\\\",\\n  \\\"solidity\\\": \\\"// SPDX-License-Identifier: MIT\\\\npragma solidity ^0.8.13;\\\\n\\\\ncontract StagedMilestoneDrain {\\\\n    struct Deal {\\\\n        address depositor;\\\\n        address beneficiary;\\\\n        address arbiter;\\\\n        uint96  tranche1;   // wei\\\\n        uint96  tranche2;   // wei\\\\n        uint40  deadline;\\\\n        uint8   flags;      // bit0=t1released, bit1=t2released\\\\n    }\\\\n\\\\n    mapping(bytes32 => Deal) public deals;\\\\n\\\\n    event Deposited(bytes32 indexed id, address indexed depositor, address indexed beneficiary, address arbiter, uint96 tranche1, uint96 tranche2, uint40 deadline);\\\\n    event Released(bytes32 indexed id, uint8 tranche);\\\\n    event Cancelled(bytes32 indexed id);\\\\n\\\\n    error BadDeal();\\\\n    error NotArbiter();\\\\n    error NotDepositor();\\\\n    error DeadlinePassed();\\\\n    error DeadlineNotPassed();\\\\n    error AlreadyReleased();\\\\n    error TransferFailed();\\\\n\\\\n    function deposit(\\\\n        bytes32 id,\\\\n        address beneficiary,\\\\n        address arbiter,\\\\n        uint16  tranche1Bps,\\\\n        uint40  deadline\\\\n    ) external payable {\\\\n        if (deals[id].depositor != address(0)) revert BadDeal();\\\\n        if (beneficiary == address(0) || arbiter == address(0)) revert BadDeal();\\\\n        if (tranche1Bps == 0 || tranche1Bps >= 10000) revert BadDeal();\\\\n        if (deadline <= block.timestamp) revert BadDeal();\\\\n        uint256 total = msg.value;\\\\n        if (total == 0) revert BadDeal();\\\\n        uint96 t1 = uint96(total * tranche1Bps / 10000);\\\\n        uint96 t2 = uint96(total) - t1;\\\\n        deals[id] = Deal({\\\\n            depositor:   msg.sender,\\\\n            beneficiary: beneficiary,\\\\n            arbiter:     arbiter,\\\\n            tranche1:    t1,\\\\n            tranche2:    t2,\\\\n            deadline:    deadline,\\\\n            flags:       0\\\\n        });\\\\n        emit Deposited(id, msg.sender, beneficiary, arbiter, t1, t2, deadline);\\\\n    }\\\\n\\\\n    function release1(bytes32 id) external {\\\\n        Deal storage d = deals[id];\\\\n        if (d.arbiter != msg.sender) revert NotArbiter();\\\\n        if (block.timestamp > d.deadline) revert DeadlinePassed();\\\\n        if (d.flags & 1 != 0) revert AlreadyReleased();\\\\n        d.flags |= 1;\\\\n        _send(d.beneficiary, d.tranche1);\\\\n        emit Released(id, 1);\\\\n    }\\\\n\\\\n    function release2(bytes32 id) external {\\\\n        Deal storage d = deals[id];\\\\n        if (d.arbiter != msg.sender) revert NotArbiter();\\\\n        if (block.timestamp > d.deadline) revert DeadlinePassed();\\\\n        if (d.flags & 2 != 0) revert AlreadyReleased();\\\\n        d.flags |= 2;\\\\n        _send(d.beneficiary, d.tranche2);\\\\n        emit Released(id, 2);\\\\n    }\\\\n\\\\n    function cancel(bytes32 id) external {\\\\n        Deal storage d = deals[id];\\\\n        if (d.depositor != msg.sender) revert NotDepositor();\\\\n        if (block.timestamp <= d.deadline) revert DeadlineNotPassed();\\\\n        uint256 refund;\\\\n        if (d.flags & 1 == 0) { refund += d.tranche1; d.flags |= 1; }\\\\n        if (d.flags & 2 == 0) { refund += d.tranche2; d.flags |= 2; }\\\\n        if (refund == 0) revert AlreadyReleased();\\\\n        _send(d.depositor, refund);\\\\n        emit Cancelled(id);\\\\n    }\\\\n\\\\n    function _send(address to, uint256 amount) internal {\\\\n        (bool ok,) = to.call{value: amount}(\\\\\\\"\\\\\\\");\\\\n        if (!ok) revert TransferFailed();\\\\n    }\\\\n}\\\\n\\\"\\n}\\n```\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1531,\"completion_tokens\":1304,\"total_tokens\":2835,\"cache_read_tokens\":0,\"cache_write_tokens\":0}}",
+  "durationMs": 15497,
+  "timedOut": false
+}

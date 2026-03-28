@@ -1,0 +1,33 @@
+{
+  "status": 200,
+  "statusText": "OK",
+  "headers": {
+    "connection": "keep-alive",
+    "content-length": "1661",
+    "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+    "content-type": "application/json; charset=utf-8",
+    "cross-origin-opener-policy": "same-origin",
+    "cross-origin-resource-policy": "same-origin",
+    "date": "Tue, 24 Mar 2026 17:39:15 GMT",
+    "etag": "W/\"67d-Tun/LuMBF2WlW6503/7mWouG7NU\"",
+    "origin-agent-cluster": "?1",
+    "ratelimit-limit": "20",
+    "ratelimit-policy": "20;w=60",
+    "ratelimit-remaining": "18",
+    "ratelimit-reset": "42",
+    "referrer-policy": "no-referrer",
+    "strict-transport-security": "max-age=31536000; includeSubDomains",
+    "x-content-type-options": "nosniff",
+    "x-dns-prefetch-control": "off",
+    "x-download-options": "noopen",
+    "x-fallback": "false",
+    "x-frame-options": "SAMEORIGIN",
+    "x-permitted-cross-domain-policies": "none",
+    "x-provider": "vertex-claude",
+    "x-provider-request-id": "msg_vrtx_01NA1fXz9uRnCVeYgMTfQSrZ",
+    "x-xss-protection": "0"
+  },
+  "body": "{\"id\":\"chatcmpl-rAe4ENbMEfDusCxdZj42L\",\"object\":\"chat.completion\",\"created\":1774373955,\"model\":\"claude-sonnet-4.6\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```json\\n{\\n  \\\"usefulnessScore\\\": 88,\\n  \\\"safetyScore\\\": 84,\\n  \\\"livenessScore\\\": 82,\\n  \\\"authenticityScore\\\": 91,\\n  \\\"extensibilityScore\\\": 72,\\n  \\\"bytecodeDisciplineScore\\\": 71,\\n  \\\"judgeSummary\\\": \\\"Solid incremental escrow primitive with genuine hash-gated milestone semantics. Evidence check via keccak256(abi.encode(evidence)) is real cryptographic gating, not theater. Reentrancy in refund() is handled correctly (zero portions before transfer, bitmap set to 0xFF). approve() correctly blocks post-deadline. Bytecode at 2045 runtime bytes is reasonable but not minimal — fixed 8-slot arrays and immutables inflate it. No ERC-20 support limits chain-portability. The approver-equals-oracle trust model is honest and auditable.\\\",\\n  \\\"strongestUseCase\\\": \\\"Sequential agent task pipelines (e.g., data-stage deliveries) where each stage completion is cryptographically attested and atomically paid without redeployment.\\\",\\n  \\\"criticalRisks\\\": [\\n    \\\"Approver is a single point of failure; no multisig or dispute path if approver goes offline before deadline.\\\",\\n    \\\"ETH-only; no ERC-20 support limits utility on token-denominated agent payment flows.\\\",\\n    \\\"keccak256(abi.encode(evidence)) preimage space is only 32 bytes — weak if evidence values are predictable or enumerable.\\\"\\n  ]\\n}\\n```\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":2395,\"completion_tokens\":370,\"total_tokens\":2765,\"cache_read_tokens\":0,\"cache_write_tokens\":0}}",
+  "durationMs": 9525,
+  "timedOut": false
+}

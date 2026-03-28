@@ -1,0 +1,28 @@
+{
+  "rank": 3,
+  "candidateId": "199f290b-02b6-49a2-ae98-ae8954a58c5a",
+  "category": "conditional-settlement",
+  "title": "staged-milestone-drain",
+  "usefulnessScore": 72,
+  "safetyScore": 78,
+  "livenessScore": 82,
+  "authenticityScore": 80,
+  "extensibilityScore": 60,
+  "practicalScore": 74,
+  "efficiencyScore": 4,
+  "productScore": 72,
+  "runtimeBytecodeBytes": 2666,
+  "creationBytecodeBytes": 2694,
+  "propertyTestPassed": true,
+  "staticRiskTags": [],
+  "badges": [
+    "most-productizable"
+  ],
+  "sourcePath": "/Users/samuelzeller/conductor/mpp autocontract factory/vendor/idea-foundry/.data/bytecode-harness-v2/runs/33284ce8-a5c9-4b23-9919-f4f9bf01e534/candidates/199f290b-02b6-49a2-ae98-ae8954a58c5a/versions/v8bc089b5-773d-42af-a4e4-36130e14b440/src/StagedMilestoneDrain.sol",
+  "judgeSummary": "Solid two-tranche escrow with independent arbiter gates, depositor refund, and correct flag packing. All four property tests pass. Logic is clean and reentrancy risk is low (flags set before send). Critical failure: 2666 runtime bytes against a 760-byte hard cap—3.5× overshoot—earning zero bytecode bonus and a discipline penalty. No arbiter-score submission (the spec mentions mid-score/final-score but the contract just has release1/release2 with no score parameter), so the attestation story is theater.",
+  "productSummary": "Two-tranche escrow where an arbiter independently unlocks partial then final payment before a shared deadline. No re-deposit needed for phased payouts. Clean flag-packing, safe transfers, depositor refund after deadline. Fits agent task pipelines, phased audits, and milestone-gated API grants. Oversized at 2666 bytes vs 760-byte cap; no score parameter despite spec claiming attestation story. Functional but bloated.",
+  "lineage": {
+    "kind": "challenger",
+    "parentTitle": "thresholdgateddrain"
+  }
+}

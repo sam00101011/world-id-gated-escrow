@@ -1,0 +1,33 @@
+{
+  "status": 200,
+  "statusText": "OK",
+  "headers": {
+    "connection": "keep-alive",
+    "content-length": "4861",
+    "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+    "content-type": "application/json; charset=utf-8",
+    "cross-origin-opener-policy": "same-origin",
+    "cross-origin-resource-policy": "same-origin",
+    "date": "Wed, 25 Mar 2026 00:49:08 GMT",
+    "etag": "W/\"12fd-FEjWI8xoeW30YwTDs2skNgGdH3s\"",
+    "origin-agent-cluster": "?1",
+    "ratelimit-limit": "20",
+    "ratelimit-policy": "20;w=60",
+    "ratelimit-remaining": "17",
+    "ratelimit-reset": "44",
+    "referrer-policy": "no-referrer",
+    "strict-transport-security": "max-age=31536000; includeSubDomains",
+    "x-content-type-options": "nosniff",
+    "x-dns-prefetch-control": "off",
+    "x-download-options": "noopen",
+    "x-fallback": "false",
+    "x-frame-options": "SAMEORIGIN",
+    "x-permitted-cross-domain-policies": "none",
+    "x-provider": "vertex-claude",
+    "x-provider-request-id": "msg_vrtx_011vG6CBPTmLJf6Z2osVFcRJ",
+    "x-xss-protection": "0"
+  },
+  "body": "{\"id\":\"chatcmpl-f7JeSQ0NWBwYFDTd61Bpu\",\"object\":\"chat.completion\",\"created\":1774399748,\"model\":\"claude-sonnet-4.6\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```json\\n{\\n  \\\"testContractName\\\": \\\"StagedMilestoneDrainTest\\\",\\n  \\\"rationale\\\": \\\"Four focused property tests cover the four positive signals identified in static analysis: (1) cancel after deadline returns only unreleased funds, proving the timeout/refund path does not trap value; (2) release1 and release2 independently route value to the beneficiary before deadline, proving the payout path; (3) transfer outcome is checked via a reverting-receiver mock, proving safe-transfer semantics; (4) two distinct deal IDs coexist without collision, proving per-deal identity isolation.\\\",\\n  \\\"weakestAssumptions\\\": [\\n    \\\"cancel marks both flags even when one tranche was already released, so refund = only the unreleased portion — the test verifies this arithmetic is correct rather than assuming it\\\",\\n    \\\"release2 is independent of release1 (no ordering enforced) — the test confirms tranche2 can be released without tranche1 having been released first, which may surprise integrators\\\",\\n    \\\"TransferFailed revert propagates correctly when the beneficiary is a rejecting contract — the test proves the guard fires rather than silently losing funds\\\"\\n  ],\\n  \\\"solidity\\\": \\\"// SPDX-License-Identifier: MIT\\\\npragma solidity ^0.8.13;\\\\n\\\\n// ── minimal copy of the contract under test (inline to avoid path issues) ──\\\\ncontract StagedMilestoneDrain {\\\\n    struct Deal {\\\\n        address depositor;\\\\n        address beneficiary;\\\\n        address arbiter;\\\\n        uint96  tranche1;\\\\n        uint96  tranche2;\\\\n        uint40  deadline;\\\\n        uint8   flags;\\\\n    }\\\\n    mapping(bytes32 => Deal) public deals;\\\\n    event Deposited(bytes32 indexed id, address indexed depositor, address indexed beneficiary, address arbiter, uint96 tranche1, uint96 tranche2, uint40 deadline);\\\\n    event Released(bytes32 indexed id, uint8 tranche);\\\\n    event Cancelled(bytes32 indexed id);\\\\n    error BadDeal();\\\\n    error NotArbiter();\\\\n    error NotDepositor();\\\\n    error DeadlinePassed();\\\\n    error DeadlineNotPassed();\\\\n    error AlreadyReleased();\\\\n    error TransferFailed();\\\\n\\\\n    function deposit(bytes32 id, address beneficiary, address arbiter, uint16 tranche1Bps, uint40 deadline) external payable {\\\\n        if (deals[id].depositor != address(0)) revert BadDeal();\\\\n        if (beneficiary == address(0) || arbiter == address(0)) revert BadDeal();\\\\n        if (tranche1Bps == 0 || tranche1Bps >= 10000) revert BadDeal();\\\\n        if (deadline <= block.timestamp) revert BadDeal();\\\\n        uint256 total = msg.value;\\\\n        if (total == 0) revert BadDeal();\\\\n        uint96 t1 = uint96(total * tranche1Bps / 10000);\\\\n        uint96 t2 = uint96(total) - t1;\\\\n        deals[id] = Deal({depositor: msg.sender, beneficiary: beneficiary, arbiter: arbiter, tranche1: t1, tranche2: t2, deadline: deadline, flags: 0});\\\\n        emit Deposited(id, msg.sender, beneficiary, arbiter, t1, t2, deadline);\\\\n    }\\\\n    function release1(bytes32 id) external {\\\\n        Deal storage d = deals[id];\\\\n        if (d.arbiter != msg.sender) revert NotArbiter();\\\\n        if (block.timestamp > d.deadline) revert DeadlinePassed();\\\\n        if (d.flags & 1 != 0) revert AlreadyReleased();\\\\n        d.flags |= 1;\\\\n        _send(d.beneficiary, d.tranche1);\\\\n        emit Released(id, 1);\\\\n    }\\\\n    function release2(bytes32 id) external {\\\\n        Deal storage d = deals[id];\\\\n        if (d.arbiter != msg.sender) revert NotArbiter();\\\\n        if (block.timestamp > d.deadline) revert DeadlinePassed();\\\\n        if (d.flags & 2 != 0) revert AlreadyReleased();\\\\n        d.flags |= 2;\\\\n        _send(d.beneficiary, d.tranche2);\\\\n        emit Released(id, 2);\\\\n    }\\\\n    function cancel(bytes32 id) external {\\\\n        Deal storage d = deals[id];\\\\n        if (d.depositor != msg.sender) revert NotDepositor();\\\\n        if (block.timestamp <= d.deadline) revert DeadlineNotPassed();\\\\n        uint256 refund;\\\\n        if (d.flags & 1 == 0) { refund += d.tranche1; d.flags |= 1; }\\\\n        if (d.flags & 2 == 0) { refund += d.tranche2; d.flags |= 2; }\\\\n        if (refund == 0) revert AlreadyReleased();\\\\n        _send(d.depositor, refund);\\\\n        emit Cancelled(id);\\\\n    }\\\\n    function _send(address to, uint256 amount) internal {\\\\n        (bool ok,) = to.call{value: amount}(\\\\\\\"\\\\\\\");\\\\n        if (!ok) revert TransferFailed();\\\\n    }\\\\n}\\\\n\\\\n// ── tiny mocks ──\\\\n\\\\n/// @dev Accepts ETH unconditionally; records last received amount\"},\"logprobs\":null,\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tokens\":2550,\"completion_tokens\":1400,\"total_tokens\":3950,\"cache_read_tokens\":0,\"cache_write_tokens\":0}}",
+  "durationMs": 19436,
+  "timedOut": false
+}

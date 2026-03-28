@@ -1,0 +1,93 @@
+[SYSTEM]
+You are the bytecode harness v2 product-value judge. Judge whether the actual primitive is commercially or operationally worth building, not whether the pitch sounds clever. Score monetizability, operator leverage, and whether a strong team would plausibly build this in the next 6 months. Be skeptical of primitives that are elegant but hard to sell, hard to route demand to, or too incomplete to launch. Reward primitives that naturally fit agent infrastructure, x402 rails, marketplaces, escrow, discovery, or paid access products. Be concise: productSummary must stay under 100 words. likelyBuyer and goToMarketMotion must each stay under 20 words. Return strict JSON only with monetizabilityScore, operatorLeverageScore, sixMonthBuildScore, productSummary, likelyBuyer, goToMarketMotion.
+
+[USER]
+{
+  "brief": "META_PROMPT1_RECONSTRUCTION: Optimize for originality and novelty. Think outside the box and use the tools of protocols to the limit. Prefer tiny, protocol-native designs over bloated feature bundles. Start from the smallest plausible bytecode footprint and only spend extra bytes when utility clearly improves. Judge real Solidity, validation evidence, and measured bytecode instead of pitches.\n\nDeployment target is Tempo/MPP, which is EVM compatible. Favor x402 receipts, agent attestations, manifest registries, auctioned access, and conditional settlement primitives.\n\nBias toward minimally complete protocols with one crisp trust boundary and one strong use case.\n\nPrefer a Bankr-backed operator workflow when running direct mode, but keep the contracts chain-portable.\n\nRun a seeded settlement-and-auction refinement round. Favor compact but real money-flow primitives with credible payout, refund, expiry, and beneficiary paths over receipt-sized toy shells.",
+  "category": "conditional-settlement",
+  "option": {
+    "id": "cb2bed91-9ef7-4406-a22a-0c2fee183419",
+    "seedOrdinal": 0,
+    "title": "thresholdgateddrain",
+    "doesX": "Holds escrowed funds in a named deal slot and releases the full amount to a fixed beneficiary only when an authorized arbiter submits a passing score above a caller-set threshold; refunds depositor automatically after a block-timestamp deadline if the threshold was never met.",
+    "usefulnessHypothesis": "Fits x402 agent-attestation workflows where a single pass/fail quality gate (e.g. test coverage, audit score, delivery hash) must be verified by a trusted off-chain oracle before payment clears, replacing milestone sequencing with a single decisive condition that is cheaper to reason about and audit.",
+    "whyTiny": "One mapping from bytes32 dealId to a packed struct (depositor, beneficiary, arbiter, amount, threshold, deadline, settled). No milestone array, no loop, no strategy contract. Arbiter submits one uint8 score; contract compares and routes. Three exit paths: settle-to-beneficiary, refund-to-depositor, timeout-refund. Targets ~380 runtime bytes.",
+    "category": "conditional-settlement",
+    "lineage": {
+      "kind": "challenger",
+      "parentTitle": "incrementalmilestonedrain",
+      "parentContractName": null,
+      "parentJudgeSummary": null,
+      "parentStrongestUseCase": null,
+      "parentCriticalRisks": [],
+      "parentRuntimeBytecodeBytes": null
+    }
+  },
+  "candidate": {
+    "title": "thresholdgateddrain",
+    "contractName": "ThresholdGatedDrain",
+    "runtimeBytecodeBytes": 2074,
+    "creationBytecodeBytes": 2102,
+    "source": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.13;\n\ncontract ThresholdGatedDrain {\n    struct Deal {\n        address depositor;\n        address beneficiary;\n        address arbiter;\n        uint128 amount;\n        uint64  deadline;\n        uint8   threshold;\n        bool    settled;\n    }\n\n    mapping(bytes32 => Deal) public deals;\n\n    event Deposited(bytes32 indexed id, address indexed depositor, address indexed beneficiary, address arbiter, uint128 amount, uint8 threshold, uint64 deadline);\n    event Settled(bytes32 indexed id, address indexed beneficiary, uint128 amount, uint8 score);\n    event Refunded(bytes32 indexed id, address indexed depositor, uint128 amount);\n\n    error DealExists();\n    error NoValue();\n    error NotArbiter();\n    error AlreadySettled();\n    error DeadlineNotPassed();\n    error DeadlinePassed();\n    error ScoreBelowThreshold();\n    error TransferFailed();\n\n    function deposit(\n        bytes32 id,\n        address beneficiary,\n        address arbiter,\n        uint8   threshold,\n        uint64  deadline\n    ) external payable {\n        if (deals[id].depositor != address(0)) revert DealExists();\n        if (msg.value == 0)                    revert NoValue();\n        if (deadline <= block.timestamp)        revert DeadlinePassed();\n        deals[id] = Deal({\n            depositor:   msg.sender,\n            beneficiary: beneficiary,\n            arbiter:     arbiter,\n            amount:      uint128(msg.value),\n            deadline:    deadline,\n            threshold:   threshold,\n            settled:     false\n        });\n        emit Deposited(id, msg.sender, beneficiary, arbiter, uint128(msg.value), threshold, deadline);\n    }\n\n    function judge(bytes32 id, uint8 score) external {\n        Deal storage d = deals[id];\n        if (msg.sender != d.arbiter)   revert NotArbiter();\n        if (d.settled)                 revert AlreadySettled();\n        if (block.timestamp > d.deadline) revert DeadlinePassed();\n        if (score < d.threshold)       revert ScoreBelowThreshold();\n        d.settled = true;\n        uint128 amt = d.amount;\n        d.amount = 0;\n        _send(d.beneficiary, amt);\n        emit Settled(id, d.beneficiary, amt, score);\n    }\n\n    function refund(bytes32 id) external {\n        Deal storage d = deals[id];\n        if (d.settled)                    revert AlreadySettled();\n        if (block.timestamp <= d.deadline) revert DeadlineNotPassed();\n        d.settled = true;\n        uint128 amt = d.amount;\n        d.amount = 0;\n        _send(d.depositor, amt);\n        emit Refunded(id, d.depositor, amt);\n    }\n\n    function _send(address to, uint128 amt) internal {\n        (bool ok,) = to.call{value: amt}(\"\");\n        if (!ok) revert TransferFailed();\n    }\n}"
+  },
+  "codeFirstJudge": {
+    "usefulnessScore": 82,
+    "safetyScore": 88,
+    "livenessScore": 85,
+    "authenticityScore": 90,
+    "extensibilityScore": 62,
+    "bytecodeDisciplineScore": 28,
+    "judgeSummary": "Solid, honest conditional-escrow primitive: three clean exit paths, per-deal arbiter, settled-flag-before-transfer reentrancy guard, and call()-based transfer. All four property signals satisfied. Main weaknesses: runtime is 2074 bytes against a 760-byte hard cap (2.7× overshoot), no msg.value overflow guard for uint128 truncation, and the arbiter cannot submit a failing score to trigger early refund—depositor must wait for deadline even on clear failure.",
+    "strongestUseCase": "x402 agent-attestation payment gate where a trusted oracle scores a deliverable and releases funds only on a passing threshold, with automatic deadline refund.",
+    "criticalRisks": [
+      "uint128(msg.value) silently truncates deposits above ~3.4×10^20 wei with no revert.",
+      "Arbiter cannot signal early failure; depositor is locked until deadline even on obvious rejection.",
+      "Runtime bytecode 2074 bytes is 2.7× the 760-byte hard cap, indicating significant bloat."
+    ]
+  },
+  "staticAnalysis": {
+    "category": "conditional-settlement",
+    "expectedPropertyCoverageScore": 100,
+    "bytecodeBonusScore": 0,
+    "efficiencyScore": 0,
+    "bytecodeExpectationLabel": "oversized for the category",
+    "preferredRuntimeBytecodeBytes": 320,
+    "hardRuntimeBytecodeBytes": 760,
+    "nearEmpty": false,
+    "structuralGatePassed": true,
+    "structuralGateReasons": [],
+    "securityTheaterPenalty": 0,
+    "securityTheaterFindings": [],
+    "missingProperties": [],
+    "positiveSignals": [
+      "timeout or cancel path present",
+      "payout path present",
+      "safer call-based transfers present",
+      "per-deal identity present"
+    ],
+    "riskTags": [],
+    "propertySignals": [
+      {
+        "id": "timeout-cancel",
+        "description": "has timeout/cancel/refund logic",
+        "satisfied": true
+      },
+      {
+        "id": "payout-path",
+        "description": "routes value to a beneficiary",
+        "satisfied": true
+      },
+      {
+        "id": "safe-transfer",
+        "description": "uses safe transfer semantics",
+        "satisfied": true
+      },
+      {
+        "id": "escrow-identity",
+        "description": "tracks per-deal or per-channel identity",
+        "satisfied": true
+      }
+    ]
+  },
+  "propertyTest": null
+}

@@ -1,0 +1,29 @@
+{
+  "rank": 2,
+  "candidateId": "1303d01f-6281-488d-ba7b-ef990e61f076",
+  "category": "conditional-settlement",
+  "title": "split-payout threshold escrow with partial release ladder",
+  "usefulnessScore": 82,
+  "safetyScore": 88,
+  "livenessScore": 85,
+  "authenticityScore": 80,
+  "extensibilityScore": 70,
+  "practicalScore": 79,
+  "efficiencyScore": 6,
+  "productScore": 72,
+  "runtimeBytecodeBytes": 2309,
+  "creationBytecodeBytes": 2337,
+  "propertyTestPassed": true,
+  "staticRiskTags": [],
+  "badges": [
+    "safest",
+    "pareto-frontier"
+  ],
+  "sourcePath": "/Users/samuelzeller/conductor/mpp autocontract factory/vendor/idea-foundry/.data/bytecode-harness-v2/runs/ef25ab86-81a6-481c-b78d-a1fe767b37d4/candidates/1303d01f-6281-488d-ba7b-ef990e61f076/versions/vaf071367-e20f-4680-aa4e-e017d1413b53/src/SplitEscrow.sol",
+  "judgeSummary": "Solid partial-payout escrow with correct pull-pattern, atomic split math, and deadline refund. All four property tests pass. The design is genuinely useful for reviewed-task economics. Critical weakness: 2309B runtime is 3× the hard cap of 760B—significant bloat from public mappings, packed struct overhead, and three events. The threshold field is stored but never enforced as a gate (score is arbiter-supplied freely). Single claimable mapping conflates multiple escrows, creating cross-escrow balance accumulation that is correct but opaque.",
+  "productSummary": "Pull-pattern escrow splitting ETH between beneficiary and depositor proportional to an arbiter's 0–100 score. Solves real freelance/milestone payment economics where binary pass/fail is too coarse. Correct reentrancy handling, deadline refund, and atomic split math. Threshold parameter is stored but unenforced—arbiter can score freely. At 2309B runtime it's 3× the category hard cap, limiting its appeal as a lean protocol primitive but still deployable as a product contract.",
+  "lineage": {
+    "kind": "challenger",
+    "parentTitle": "thresholdgateddrain"
+  }
+}

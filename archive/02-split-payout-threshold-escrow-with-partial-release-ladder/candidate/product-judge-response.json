@@ -1,0 +1,33 @@
+{
+  "status": 200,
+  "statusText": "OK",
+  "headers": {
+    "connection": "keep-alive",
+    "content-length": "1226",
+    "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+    "content-type": "application/json; charset=utf-8",
+    "cross-origin-opener-policy": "same-origin",
+    "cross-origin-resource-policy": "same-origin",
+    "date": "Wed, 25 Mar 2026 01:52:48 GMT",
+    "etag": "W/\"4ca-0pX8Iz/T/03CuzCyMM1sR+mfh+E\"",
+    "origin-agent-cluster": "?1",
+    "ratelimit-limit": "20",
+    "ratelimit-policy": "20;w=60",
+    "ratelimit-remaining": "17",
+    "ratelimit-reset": "33",
+    "referrer-policy": "no-referrer",
+    "strict-transport-security": "max-age=31536000; includeSubDomains",
+    "x-content-type-options": "nosniff",
+    "x-dns-prefetch-control": "off",
+    "x-download-options": "noopen",
+    "x-fallback": "false",
+    "x-frame-options": "SAMEORIGIN",
+    "x-permitted-cross-domain-policies": "none",
+    "x-provider": "vertex-claude",
+    "x-provider-request-id": "msg_vrtx_01E7cuwS5bquwRMURf2S9HGv",
+    "x-xss-protection": "0"
+  },
+  "body": "{\"id\":\"chatcmpl-0YzJErHuaTzM3Ae_Its-Z\",\"object\":\"chat.completion\",\"created\":1774403568,\"model\":\"claude-sonnet-4.6\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```json\\n{\\n  \\\"monetizabilityScore\\\": 72,\\n  \\\"operatorLeverageScore\\\": 68,\\n  \\\"sixMonthBuildScore\\\": 78,\\n  \\\"productSummary\\\": \\\"Pull-pattern escrow splitting ETH between beneficiary and depositor proportional to an arbiter's 0–100 score. Solves real freelance/milestone payment economics where binary pass/fail is too coarse. Correct reentrancy handling, deadline refund, and atomic split math. Threshold parameter is stored but unenforced—arbiter can score freely. At 2309B runtime it's 3× the category hard cap, limiting its appeal as a lean protocol primitive but still deployable as a product contract.\\\",\\n  \\\"likelyBuyer\\\": \\\"Freelance platforms, bounty DAOs, and agent-task marketplaces needing partial-credit settlement.\\\",\\n  \\\"goToMarketMotion\\\": \\\"Embed in Bankr operator dashboard as default milestone escrow; charge basis-point fee on settled amounts.\\\"\\n}\\n```\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":2573,\"completion_tokens\":242,\"total_tokens\":2815,\"cache_read_tokens\":0,\"cache_write_tokens\":0}}",
+  "durationMs": 6436,
+  "timedOut": false
+}

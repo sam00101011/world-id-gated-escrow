@@ -1,0 +1,29 @@
+{
+  "rank": 3,
+  "candidateId": "f2863ffa-38f4-41fc-9572-5df7cfd8d9cb",
+  "category": "conditional-settlement",
+  "title": "thresholdgateddrain",
+  "usefulnessScore": 82,
+  "safetyScore": 88,
+  "livenessScore": 85,
+  "authenticityScore": 90,
+  "extensibilityScore": 62,
+  "practicalScore": 74,
+  "efficiencyScore": 6,
+  "productScore": 81,
+  "runtimeBytecodeBytes": 2074,
+  "creationBytecodeBytes": 2102,
+  "propertyTestPassed": null,
+  "staticRiskTags": [],
+  "badges": [
+    "most-productizable",
+    "pareto-frontier"
+  ],
+  "sourcePath": "/Users/samuelzeller/conductor/mpp autocontract factory/vendor/idea-foundry/.data/bytecode-harness-v2/runs/2c4d8e54-c9c1-43d9-9bd7-34acff342408/candidates/f2863ffa-38f4-41fc-9572-5df7cfd8d9cb/versions/v3a50a2f1-f759-4734-9d22-53ad65397552/src/ThresholdGatedDrain.sol",
+  "judgeSummary": "Solid, honest conditional-escrow primitive: three clean exit paths, per-deal arbiter, settled-flag-before-transfer reentrancy guard, and call()-based transfer. All four property signals satisfied. Main weaknesses: runtime is 2074 bytes against a 760-byte hard cap (2.7× overshoot), no msg.value overflow guard for uint128 truncation, and the arbiter cannot submit a failing score to trigger early refund—depositor must wait for deadline even on clear failure.",
+  "productSummary": "Single-condition escrow that releases funds to a beneficiary when a trusted arbiter submits a passing score, with automatic deadline refund. Clean three-path settlement: pay, refund, timeout. Fits x402 oracle-gated payment flows for audits, delivery verification, or agent task completion. No milestone arrays, no loops—one decisive gate. Arbiter cannot signal early failure, and bytecode runs 2.7× over target, but the core money-flow logic is sound and deployable.",
+  "lineage": {
+    "kind": "challenger",
+    "parentTitle": "incrementalmilestonedrain"
+  }
+}

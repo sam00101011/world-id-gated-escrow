@@ -1,0 +1,33 @@
+{
+  "status": 200,
+  "statusText": "OK",
+  "headers": {
+    "connection": "keep-alive",
+    "content-length": "4163",
+    "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+    "content-type": "application/json; charset=utf-8",
+    "cross-origin-opener-policy": "same-origin",
+    "cross-origin-resource-policy": "same-origin",
+    "date": "Tue, 24 Mar 2026 21:33:47 GMT",
+    "etag": "W/\"1043-ok9GMvCqVAULF1CLR9V3tIlnUBY\"",
+    "origin-agent-cluster": "?1",
+    "ratelimit-limit": "20",
+    "ratelimit-policy": "20;w=60",
+    "ratelimit-remaining": "13",
+    "ratelimit-reset": "11",
+    "referrer-policy": "no-referrer",
+    "strict-transport-security": "max-age=31536000; includeSubDomains",
+    "x-content-type-options": "nosniff",
+    "x-dns-prefetch-control": "off",
+    "x-download-options": "noopen",
+    "x-fallback": "false",
+    "x-frame-options": "SAMEORIGIN",
+    "x-permitted-cross-domain-policies": "none",
+    "x-provider": "vertex-claude",
+    "x-provider-request-id": "msg_vrtx_016JgpA1esuxfH2zWL1VR2Cy",
+    "x-xss-protection": "0"
+  },
+  "body": "{\"id\":\"chatcmpl-tpAvXY40HLglZvLTMrhH-\",\"object\":\"chat.completion\",\"created\":1774388027,\"model\":\"claude-sonnet-4.6\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```json\\n{\\n  \\\"title\\\": \\\"thresholdgateddrain\\\",\\n  \\\"contractName\\\": \\\"ThresholdGatedDrain\\\",\\n  \\\"rationale\\\": \\\"Single mapping from bytes32 dealId to a packed Deal struct. Three exit paths: (1) arbiter submits score >= threshold → full amount to beneficiary; (2) depositor calls refund after deadline if unsettled → amount back to depositor; (3) anyone can trigger timeout refund after deadline. No milestone array, no loop, no strategy contract. Uses call() with return-value check instead of transfer(). Events for all state transitions. Arbiter is per-deal, not global, so no single oracle controls all escrows. Deadline is block.timestamp-based. Amount stored in struct prevents re-entrancy via settled flag set before transfer. Targets minimal bytecode while satisfying all four property pressures: timeout, beneficiary payout, safe transfer, per-deal identity.\\\",\\n  \\\"solidity\\\": \\\"// SPDX-License-Identifier: MIT\\\\npragma solidity ^0.8.13;\\\\n\\\\ncontract ThresholdGatedDrain {\\\\n    struct Deal {\\\\n        address depositor;\\\\n        address beneficiary;\\\\n        address arbiter;\\\\n        uint128 amount;\\\\n        uint64  deadline;\\\\n        uint8   threshold;\\\\n        bool    settled;\\\\n    }\\\\n\\\\n    mapping(bytes32 => Deal) public deals;\\\\n\\\\n    event Deposited(bytes32 indexed id, address indexed depositor, address indexed beneficiary, address arbiter, uint128 amount, uint8 threshold, uint64 deadline);\\\\n    event Settled(bytes32 indexed id, address indexed beneficiary, uint128 amount, uint8 score);\\\\n    event Refunded(bytes32 indexed id, address indexed depositor, uint128 amount);\\\\n\\\\n    error DealExists();\\\\n    error NoValue();\\\\n    error NotArbiter();\\\\n    error AlreadySettled();\\\\n    error DeadlineNotPassed();\\\\n    error DeadlinePassed();\\\\n    error ScoreBelowThreshold();\\\\n    error TransferFailed();\\\\n\\\\n    function deposit(\\\\n        bytes32 id,\\\\n        address beneficiary,\\\\n        address arbiter,\\\\n        uint8   threshold,\\\\n        uint64  deadline\\\\n    ) external payable {\\\\n        if (deals[id].depositor != address(0)) revert DealExists();\\\\n        if (msg.value == 0)                    revert NoValue();\\\\n        if (deadline <= block.timestamp)        revert DeadlinePassed();\\\\n        deals[id] = Deal({\\\\n            depositor:   msg.sender,\\\\n            beneficiary: beneficiary,\\\\n            arbiter:     arbiter,\\\\n            amount:      uint128(msg.value),\\\\n            deadline:    deadline,\\\\n            threshold:   threshold,\\\\n            settled:     false\\\\n        });\\\\n        emit Deposited(id, msg.sender, beneficiary, arbiter, uint128(msg.value), threshold, deadline);\\\\n    }\\\\n\\\\n    function judge(bytes32 id, uint8 score) external {\\\\n        Deal storage d = deals[id];\\\\n        if (msg.sender != d.arbiter)   revert NotArbiter();\\\\n        if (d.settled)                 revert AlreadySettled();\\\\n        if (block.timestamp > d.deadline) revert DeadlinePassed();\\\\n        if (score < d.threshold)       revert ScoreBelowThreshold();\\\\n        d.settled = true;\\\\n        uint128 amt = d.amount;\\\\n        d.amount = 0;\\\\n        _send(d.beneficiary, amt);\\\\n        emit Settled(id, d.beneficiary, amt, score);\\\\n    }\\\\n\\\\n    function refund(bytes32 id) external {\\\\n        Deal storage d = deals[id];\\\\n        if (d.settled)                    revert AlreadySettled();\\\\n        if (block.timestamp <= d.deadline) revert DeadlineNotPassed();\\\\n        d.settled = true;\\\\n        uint128 amt = d.amount;\\\\n        d.amount = 0;\\\\n        _send(d.depositor, amt);\\\\n        emit Refunded(id, d.depositor, amt);\\\\n    }\\\\n\\\\n    function _send(address to, uint128 amt) internal {\\\\n        (bool ok,) = to.call{value: amt}(\\\\\\\"\\\\\\\");\\\\n        if (!ok) revert TransferFailed();\\\\n    }\\\\n}\\\\n\\\"\\n}\\n```\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1287,\"completion_tokens\":1106,\"total_tokens\":2393,\"cache_read_tokens\":0,\"cache_write_tokens\":0}}",
+  "durationMs": 14475,
+  "timedOut": false
+}

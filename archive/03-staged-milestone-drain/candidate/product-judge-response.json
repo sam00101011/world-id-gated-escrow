@@ -1,0 +1,33 @@
+{
+  "status": 200,
+  "statusText": "OK",
+  "headers": {
+    "connection": "keep-alive",
+    "content-length": "1146",
+    "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+    "content-type": "application/json; charset=utf-8",
+    "cross-origin-opener-policy": "same-origin",
+    "cross-origin-resource-policy": "same-origin",
+    "date": "Wed, 25 Mar 2026 00:49:28 GMT",
+    "etag": "W/\"47a-Kt4GgkZUfxUF27hs1NGNZS00cZk\"",
+    "origin-agent-cluster": "?1",
+    "ratelimit-limit": "20",
+    "ratelimit-policy": "20;w=60",
+    "ratelimit-remaining": "15",
+    "ratelimit-reset": "12",
+    "referrer-policy": "no-referrer",
+    "strict-transport-security": "max-age=31536000; includeSubDomains",
+    "x-content-type-options": "nosniff",
+    "x-dns-prefetch-control": "off",
+    "x-download-options": "noopen",
+    "x-fallback": "false",
+    "x-frame-options": "SAMEORIGIN",
+    "x-permitted-cross-domain-policies": "none",
+    "x-provider": "vertex-claude",
+    "x-provider-request-id": "msg_vrtx_01Gx7UbMsxGhsoqQryud5WM8",
+    "x-xss-protection": "0"
+  },
+  "body": "{\"id\":\"chatcmpl-qm6ax-rs4p9xkV0Bbbrrb\",\"object\":\"chat.completion\",\"created\":1774399768,\"model\":\"claude-sonnet-4.6\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```json\\n{\\n  \\\"monetizabilityScore\\\": 72,\\n  \\\"operatorLeverageScore\\\": 68,\\n  \\\"sixMonthBuildScore\\\": 78,\\n  \\\"productSummary\\\": \\\"Two-tranche escrow where an arbiter independently unlocks partial then final payment before a shared deadline. No re-deposit needed for phased payouts. Clean flag-packing, safe transfers, depositor refund after deadline. Fits agent task pipelines, phased audits, and milestone-gated API grants. Oversized at 2666 bytes vs 760-byte cap; no score parameter despite spec claiming attestation story. Functional but bloated.\\\",\\n  \\\"likelyBuyer\\\": \\\"Agent orchestration platforms and freelance/audit marketplaces needing milestone payment rails.\\\",\\n  \\\"goToMarketMotion\\\": \\\"Embed as default escrow in Bankr operator workflows; charge basis-point fee on settlement.\\\"\\n}\\n```\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":2903,\"completion_tokens\":220,\"total_tokens\":3123,\"cache_read_tokens\":0,\"cache_write_tokens\":0}}",
+  "durationMs": 6539,
+  "timedOut": false
+}

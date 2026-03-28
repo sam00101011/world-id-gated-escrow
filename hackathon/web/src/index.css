@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Tinted neutrals — warm slate with slight amber undertone */
+  --bg-deep: #0c0d0e;
+  --bg-surface: #141516;
+  --bg-raised: #1c1d1f;
+  --border-subtle: #2a2b2e;
+  --border-default: #363739;
+  --text-muted: #7a7c82;
+  --text-secondary: #9b9da2;
+  --text-primary: #e8e9eb;
+  
+  /* Accent: amber/gold instead of blue */
+  --accent: #e5a83b;
+  --accent-dim: #c4882a;
+  --accent-bg: rgba(229, 168, 59, 0.1);
+  --accent-border: rgba(229, 168, 59, 0.25);
+  
+  /* Semantic — keep green/red/yellow but adjust */
+  --pass: #34d399;
+  --pass-bg: rgba(52, 211, 153, 0.1);
+  --pass-border: rgba(52, 211, 153, 0.2);
+  --fail: #f87171;
+  --fail-bg: rgba(248, 113, 113, 0.1);
+  --fail-border: rgba(248, 113, 113, 0.2);
+  --warn: #fbbf24;
+  --warn-bg: rgba(251, 191, 36, 0.1);
+  --warn-border: rgba(251, 191, 36, 0.2);
+
+  /* Type scale — perfect fourth (1.333) */
+  --text-xs: clamp(0.7rem, 0.65rem + 0.25vw, 0.75rem);
+  --text-sm: clamp(0.8rem, 0.75rem + 0.25vw, 0.875rem);
+  --text-base: clamp(0.9rem, 0.85rem + 0.25vw, 1rem);
+  --text-lg: clamp(1.1rem, 1rem + 0.5vw, 1.25rem);
+  --text-xl: clamp(1.3rem, 1.1rem + 1vw, 1.5rem);
+  --text-2xl: clamp(1.6rem, 1.3rem + 1.5vw, 2rem);
+  --text-3xl: clamp(2rem, 1.5rem + 2.5vw, 2.75rem);
+  --text-4xl: clamp(2.4rem, 1.7rem + 3.5vw, 3.5rem);
+
+  /* Line heights */
+  --leading-tight: 1.15;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+}
+
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  line-height: var(--leading-relaxed);
+}
+
+.font-mono {
+  font-family: 'IBM Plex Mono', monospace !important;
+  font-size: 0.9em;
+}
+
+/* Focus states — accessible, uses accent color */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--accent-border);
+  border-color: var(--accent) !important;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Selection */
+::selection {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 3px;
+}
+
+/* /ANIMATE — Page entrance */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: fadeUp 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* Tab content fade in */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.tab-content {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Active status badge pulse */
+@keyframes activePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.badge-active {
+  animation: activePulse 2s ease-in-out infinite;
+}
+
+/* Task card hover effect */
+.task-card {
+  border-left: 3px solid transparent;
+  transition: all 200ms ease;
+}
+
+.task-card:hover {
+  border-left-color: var(--accent);
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}

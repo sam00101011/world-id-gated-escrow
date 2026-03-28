@@ -1,0 +1,64 @@
+[SYSTEM]
+You are the bytecode harness v2 code-first judge. Score the actual Solidity and validation evidence, not the marketing blurb. Prioritize practical value, safety, liveness, authenticity, extensibility, and bytecode discipline. Penalize contracts that claim properties they do not implement. Use the category rubric seriously: conditional settlement and escrow. Be concise: judgeSummary must stay under 120 words. strongestUseCase must be a single sentence under 40 words. criticalRisks must contain exactly 3 short strings under 24 words each. Do not repeat the prompt or restate the full contract; focus on the highest-signal evidence only. Return strict JSON only with usefulnessScore, safetyScore, livenessScore, authenticityScore, extensibilityScore, bytecodeDisciplineScore, judgeSummary, strongestUseCase, criticalRisks.
+
+[USER]
+{
+  "brief": "META_PROMPT1_RECONSTRUCTION: Optimize for originality and novelty. Think outside the box and use the tools of protocols to the limit. Prefer tiny, protocol-native designs over bloated feature bundles. Start from the smallest plausible bytecode footprint and only spend extra bytes when utility clearly improves. Judge real Solidity, validation evidence, and measured bytecode instead of pitches.\n\nDeployment target is Tempo/MPP, which is EVM compatible. Favor x402 receipts, agent attestations, manifest registries, auctioned access, and conditional settlement primitives.\n\nExplore primitives, small protocols, and hyperstructures in the same search field.\n\nPrefer a Bankr-backed operator workflow when running direct mode, but keep the contracts chain-portable.\n\nFind useful small-bytecode Solidity primitives for agents on Tempo/MPP and x402. Rank the real contract code as a primitive by safety, agent utility, liveness, extensibility, and byte efficiency.",
+  "category": "conditional-settlement",
+  "option": {
+    "id": "18ce92bc-d667-4226-bd35-9da47366d617",
+    "seedOrdinal": 0,
+    "title": "incrementalmilestonedrain",
+    "doesX": "Accepts a total deposit and an array of up to eight (bytes32 milestoneHash, uint128 portion) tuples at creation; a designated approver calls approve(milestoneIndex, evidence) where evidence is a bytes32 that must hash-match the stored milestoneHash; each approval atomically drains that portion to the payee; unapproved portions are fully refundable after a global deadline",
+    "usefulnessHypothesis": "Multi-step agent tasks (data pipeline stages, sequential API deliveries) need incremental release rather than all-or-nothing; storing up to eight milestones in a single contract avoids repeated deployments while keeping the approval surface minimal and auditable per milestone",
+    "whyTiny": "Milestones stored as a fixed uint256[8] bitmap for approval state plus a bytes32[8] hash array and uint128[8] portion array — all in constructor calldata, no dynamic allocation; approve() is O(1) index lookup; no loops at runtime",
+    "category": "conditional-settlement"
+  },
+  "candidate": {
+    "title": "incrementalmilestonedrain",
+    "contractName": "MilestoneDrain",
+    "rationale": "Eight milestones packed into fixed arrays set at construction. Approval state is a uint8 bitmap. approve() does a single keccak256(evidence)==milestoneHash check then transfers the portion atomically. refund() drains all unapproved portions to depositor after deadline. No loops at runtime for approve; one loop in refund over at most 8 slots. Evidence hash-match is the genuine escrow primitive — no offchain trust. Transfer outcomes are checked. Each deploy is its own escrow identity (address = deal id). Bytecode stays small: no mappings, no dynamic arrays, fixed-size storage slots.",
+    "runtimeBytecodeBytes": 2045,
+    "creationBytecodeBytes": 2910,
+    "source": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.13;\n\n/// @title MilestoneDrain — incremental escrow with up to 8 hash-gated milestones\ncontract MilestoneDrain {\n    address public immutable payee;\n    address public immutable approver;\n    address public immutable depositor;\n    uint40  public immutable deadline;   // unix timestamp\n    uint8   public approved;             // bitmap, bit i = milestone i released\n\n    bytes32[8] public milestoneHash;\n    uint128[8] public portion;\n\n    event Approved(uint8 indexed index, bytes32 evidence, uint128 amount);\n    event Refunded(address indexed depositor, uint256 amount);\n\n    error BadIndex();\n    error BadEvidence();\n    error AlreadyApproved();\n    error DeadlineNotPassed();\n    error DeadlinePassed();\n    error NotApprover();\n    error NotDepositor();\n    error TransferFailed();\n\n    constructor(\n        address _payee,\n        address _approver,\n        uint40  _deadline,\n        bytes32[8] memory _hashes,\n        uint128[8] memory _portions\n    ) payable {\n        // Verify portions sum equals deposit\n        uint256 total;\n        for (uint256 i; i < 8; ) {\n            total += _portions[i];\n            milestoneHash[i] = _hashes[i];\n            portion[i] = _portions[i];\n            unchecked { ++i; }\n        }\n        require(total == msg.value, \"deposit mismatch\");\n\n        payee     = _payee;\n        approver  = _approver;\n        depositor = msg.sender;\n        deadline  = _deadline;\n    }\n\n    /// @notice Approver releases milestone i by supplying the preimage whose\n    ///         keccak256 matches the stored milestoneHash[i].\n    function approve(uint8 index, bytes32 evidence) external {\n        if (msg.sender != approver)          revert NotApprover();\n        if (index >= 8)                      revert BadIndex();\n        if (block.timestamp >= deadline)     revert DeadlinePassed();\n        uint8 bit = uint8(1 << index);\n        if (approved & bit != 0)             revert AlreadyApproved();\n        if (keccak256(abi.encode(evidence)) != milestoneHash[index])\n                                             revert BadEvidence();\n\n        approved |= bit;\n        uint128 amt = portion[index];\n\n        emit Approved(index, evidence, amt);\n\n        (bool ok,) = payee.call{value: amt}(\"\");\n        if (!ok) revert TransferFailed();\n    }\n\n    /// @notice After deadline, depositor reclaims all unapproved portions.\n    function refund() external {\n        if (msg.sender != depositor)         revert NotDepositor();\n        if (block.timestamp < deadline)      revert DeadlineNotPassed();\n\n        uint256 total;\n        uint8 snap = approved;\n        for (uint256 i; i < 8; ) {\n            if (snap & uint8(1 << i) == 0) {\n                total += portion[i];\n                portion[i] = 0;          // zero before transfer (reentrancy guard)\n            }\n            unchecked { ++i; }\n        }\n        // Mark all as approved so re-entry finds nothing\n        approved = 0xFF;\n\n        emit Refunded(depositor, total);\n\n        if (total > 0) {\n            (bool ok,) = depositor.call{value: total}(\"\");\n            if (!ok) revert TransferFailed();\n        }\n    }\n\n    /// @notice Convenience: hash a candidate evidence value off-chain or on-chain.\n    function hashEvidence(bytes32 evidence) external pure returns (bytes32) {\n        return keccak256(abi.encode(evidence));\n    }\n}"
+  },
+  "staticAnalysis": {
+    "category": "conditional-settlement",
+    "expectedPropertyCoverageScore": 100,
+    "bytecodeBonusScore": 0,
+    "efficiencyScore": 0,
+    "securityTheaterPenalty": 0,
+    "securityTheaterFindings": [],
+    "missingProperties": [],
+    "positiveSignals": [
+      "timeout or cancel path present",
+      "payout path present",
+      "safer call-based transfers present",
+      "per-deal identity present"
+    ],
+    "riskTags": [],
+    "propertySignals": [
+      {
+        "id": "timeout-cancel",
+        "description": "has timeout/cancel/refund logic",
+        "satisfied": true
+      },
+      {
+        "id": "payout-path",
+        "description": "routes value to a beneficiary",
+        "satisfied": true
+      },
+      {
+        "id": "safe-transfer",
+        "description": "uses safe transfer semantics",
+        "satisfied": true
+      },
+      {
+        "id": "escrow-identity",
+        "description": "tracks per-deal or per-channel identity",
+        "satisfied": true
+      }
+    ]
+  },
+  "propertyTest": null
+}

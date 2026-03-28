@@ -1,0 +1,33 @@
+{
+  "status": 200,
+  "statusText": "OK",
+  "headers": {
+    "connection": "keep-alive",
+    "content-length": "4687",
+    "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+    "content-type": "application/json; charset=utf-8",
+    "cross-origin-opener-policy": "same-origin",
+    "cross-origin-resource-policy": "same-origin",
+    "date": "Tue, 24 Mar 2026 17:39:05 GMT",
+    "etag": "W/\"124f-Fjgq/qYMwUYX0DJp9Csy/hKZDaE\"",
+    "origin-agent-cluster": "?1",
+    "ratelimit-limit": "20",
+    "ratelimit-policy": "20;w=60",
+    "ratelimit-remaining": "19",
+    "ratelimit-reset": "60",
+    "referrer-policy": "no-referrer",
+    "strict-transport-security": "max-age=31536000; includeSubDomains",
+    "x-content-type-options": "nosniff",
+    "x-dns-prefetch-control": "off",
+    "x-download-options": "noopen",
+    "x-fallback": "false",
+    "x-frame-options": "SAMEORIGIN",
+    "x-permitted-cross-domain-policies": "none",
+    "x-provider": "vertex-claude",
+    "x-provider-request-id": "msg_vrtx_015QKJtkDeVKAb82PTQPrqUf",
+    "x-xss-protection": "0"
+  },
+  "body": "{\"id\":\"chatcmpl-2n6ZSQMgkJ1xhNUBYC1jO\",\"object\":\"chat.completion\",\"created\":1774373945,\"model\":\"claude-sonnet-4.6\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```json\\n{\\n  \\\"title\\\": \\\"incrementalmilestonedrain\\\",\\n  \\\"contractName\\\": \\\"MilestoneDrain\\\",\\n  \\\"rationale\\\": \\\"Eight milestones packed into fixed arrays set at construction. Approval state is a uint8 bitmap. approve() does a single keccak256(evidence)==milestoneHash check then transfers the portion atomically. refund() drains all unapproved portions to depositor after deadline. No loops at runtime for approve; one loop in refund over at most 8 slots. Evidence hash-match is the genuine escrow primitive — no offchain trust. Transfer outcomes are checked. Each deploy is its own escrow identity (address = deal id). Bytecode stays small: no mappings, no dynamic arrays, fixed-size storage slots.\\\",\\n  \\\"solidity\\\": \\\"// SPDX-License-Identifier: MIT\\\\npragma solidity ^0.8.13;\\\\n\\\\n/// @title MilestoneDrain — incremental escrow with up to 8 hash-gated milestones\\\\ncontract MilestoneDrain {\\\\n    address public immutable payee;\\\\n    address public immutable approver;\\\\n    address public immutable depositor;\\\\n    uint40  public immutable deadline;   // unix timestamp\\\\n    uint8   public approved;             // bitmap, bit i = milestone i released\\\\n\\\\n    bytes32[8] public milestoneHash;\\\\n    uint128[8] public portion;\\\\n\\\\n    event Approved(uint8 indexed index, bytes32 evidence, uint128 amount);\\\\n    event Refunded(address indexed depositor, uint256 amount);\\\\n\\\\n    error BadIndex();\\\\n    error BadEvidence();\\\\n    error AlreadyApproved();\\\\n    error DeadlineNotPassed();\\\\n    error DeadlinePassed();\\\\n    error NotApprover();\\\\n    error NotDepositor();\\\\n    error TransferFailed();\\\\n\\\\n    constructor(\\\\n        address _payee,\\\\n        address _approver,\\\\n        uint40  _deadline,\\\\n        bytes32[8] memory _hashes,\\\\n        uint128[8] memory _portions\\\\n    ) payable {\\\\n        // Verify portions sum equals deposit\\\\n        uint256 total;\\\\n        for (uint256 i; i < 8; ) {\\\\n            total += _portions[i];\\\\n            milestoneHash[i] = _hashes[i];\\\\n            portion[i] = _portions[i];\\\\n            unchecked { ++i; }\\\\n        }\\\\n        require(total == msg.value, \\\\\\\"deposit mismatch\\\\\\\");\\\\n\\\\n        payee     = _payee;\\\\n        approver  = _approver;\\\\n        depositor = msg.sender;\\\\n        deadline  = _deadline;\\\\n    }\\\\n\\\\n    /// @notice Approver releases milestone i by supplying the preimage whose\\\\n    ///         keccak256 matches the stored milestoneHash[i].\\\\n    function approve(uint8 index, bytes32 evidence) external {\\\\n        if (msg.sender != approver)          revert NotApprover();\\\\n        if (index >= 8)                      revert BadIndex();\\\\n        if (block.timestamp >= deadline)     revert DeadlinePassed();\\\\n        uint8 bit = uint8(1 << index);\\\\n        if (approved & bit != 0)             revert AlreadyApproved();\\\\n        if (keccak256(abi.encode(evidence)) != milestoneHash[index])\\\\n                                             revert BadEvidence();\\\\n\\\\n        approved |= bit;\\\\n        uint128 amt = portion[index];\\\\n\\\\n        emit Approved(index, evidence, amt);\\\\n\\\\n        (bool ok,) = payee.call{value: amt}(\\\\\\\"\\\\\\\");\\\\n        if (!ok) revert TransferFailed();\\\\n    }\\\\n\\\\n    /// @notice After deadline, depositor reclaims all unapproved portions.\\\\n    function refund() external {\\\\n        if (msg.sender != depositor)         revert NotDepositor();\\\\n        if (block.timestamp < deadline)      revert DeadlineNotPassed();\\\\n\\\\n        uint256 total;\\\\n        uint8 snap = approved;\\\\n        for (uint256 i; i < 8; ) {\\\\n            if (snap & uint8(1 << i) == 0) {\\\\n                total += portion[i];\\\\n                portion[i] = 0;          // zero before transfer (reentrancy guard)\\\\n            }\\\\n            unchecked { ++i; }\\\\n        }\\\\n        // Mark all as approved so re-entry finds nothing\\\\n        approved = 0xFF;\\\\n\\\\n        emit Refunded(depositor, total);\\\\n\\\\n        if (total > 0) {\\\\n            (bool ok,) = depositor.call{value: total}(\\\\\\\"\\\\\\\");\\\\n            if (!ok) revert TransferFailed();\\\\n        }\\\\n    }\\\\n\\\\n    /// @notice Convenience: hash a candidate evidence value off-chain or on-chain.\\\\n    function hashEvidence(bytes32 evidence) external pure returns (bytes32) {\\\\n        return keccak256(abi.encode(evidence));\\\\n    }\\\\n}\\\\n\\\"\\n}\\n```\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":931,\"completion_tokens\":1281,\"total_tokens\":2212,\"cache_read_tokens\":0,\"cache_write_tokens\":0}}",
+  "durationMs": 18418,
+  "timedOut": false
+}

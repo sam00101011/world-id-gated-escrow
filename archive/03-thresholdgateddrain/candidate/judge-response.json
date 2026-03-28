@@ -1,0 +1,33 @@
+{
+  "status": 200,
+  "statusText": "OK",
+  "headers": {
+    "connection": "keep-alive",
+    "content-length": "1546",
+    "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+    "content-type": "application/json; charset=utf-8",
+    "cross-origin-opener-policy": "same-origin",
+    "cross-origin-resource-policy": "same-origin",
+    "date": "Tue, 24 Mar 2026 21:33:57 GMT",
+    "etag": "W/\"60a-XeAGmVq+D5zWZB5DUPLo5kzpwr4\"",
+    "origin-agent-cluster": "?1",
+    "ratelimit-limit": "20",
+    "ratelimit-policy": "20;w=60",
+    "ratelimit-remaining": "19",
+    "ratelimit-reset": "60",
+    "referrer-policy": "no-referrer",
+    "strict-transport-security": "max-age=31536000; includeSubDomains",
+    "x-content-type-options": "nosniff",
+    "x-dns-prefetch-control": "off",
+    "x-download-options": "noopen",
+    "x-fallback": "false",
+    "x-frame-options": "SAMEORIGIN",
+    "x-permitted-cross-domain-policies": "none",
+    "x-provider": "vertex-claude",
+    "x-provider-request-id": "msg_vrtx_01Kwzb32gH77woY2q7hKo64V",
+    "x-xss-protection": "0"
+  },
+  "body": "{\"id\":\"chatcmpl-YaKFcaLTL1oMcKw4E6j5c\",\"object\":\"chat.completion\",\"created\":1774388037,\"model\":\"claude-sonnet-4.6\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```json\\n{\\n  \\\"usefulnessScore\\\": 82,\\n  \\\"safetyScore\\\": 88,\\n  \\\"livenessScore\\\": 85,\\n  \\\"authenticityScore\\\": 90,\\n  \\\"extensibilityScore\\\": 62,\\n  \\\"bytecodeDisciplineScore\\\": 28,\\n  \\\"judgeSummary\\\": \\\"Solid, honest conditional-escrow primitive: three clean exit paths, per-deal arbiter, settled-flag-before-transfer reentrancy guard, and call()-based transfer. All four property signals satisfied. Main weaknesses: runtime is 2074 bytes against a 760-byte hard cap (2.7× overshoot), no msg.value overflow guard for uint128 truncation, and the arbiter cannot submit a failing score to trigger early refund—depositor must wait for deadline even on clear failure.\\\",\\n  \\\"strongestUseCase\\\": \\\"x402 agent-attestation payment gate where a trusted oracle scores a deliverable and releases funds only on a passing threshold, with automatic deadline refund.\\\",\\n  \\\"criticalRisks\\\": [\\n    \\\"uint128(msg.value) silently truncates deposits above ~3.4×10^20 wei with no revert.\\\",\\n    \\\"Arbiter cannot signal early failure; depositor is locked until deadline even on obvious rejection.\\\",\\n    \\\"Runtime bytecode 2074 bytes is 2.7× the 760-byte hard cap, indicating significant bloat.\\\"\\n  ]\\n}\\n```\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":2453,\"completion_tokens\":340,\"total_tokens\":2793,\"cache_read_tokens\":0,\"cache_write_tokens\":0}}",
+  "durationMs": 9897,
+  "timedOut": false
+}

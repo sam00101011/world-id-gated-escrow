@@ -1,0 +1,788 @@
+{
+  "id": "748d24d1-0033-40b7-ac90-8c53efc7728c",
+  "status": "completed",
+  "request": {
+    "brief": "META_PROMPT1_RECONSTRUCTION: Optimize for originality and novelty. Think outside the box and use the tools of protocols to the limit. Prefer tiny, protocol-native designs over bloated feature bundles. Start from the smallest plausible bytecode footprint and only spend extra bytes when utility clearly improves. Judge real Solidity, validation evidence, and measured bytecode instead of pitches.\n\nDeployment target is Tempo/MPP, which is EVM compatible. Favor x402 receipts, agent attestations, manifest registries, auctioned access, and conditional settlement primitives.\n\nExplore primitives, small protocols, and hyperstructures in the same search field.\n\nPrefer a Bankr-backed operator workflow when running direct mode, but keep the contracts chain-portable.\n\nFind useful small-bytecode Solidity primitives for agents on Tempo/MPP and x402. Rank the real contract code as a primitive by safety, agent utility, liveness, extensibility, and byte efficiency.",
+    "transport": "direct",
+    "candidateCount": 30,
+    "targetWinnerCount": 5,
+    "seedBatchSize": 4,
+    "timeoutSeconds": 90,
+    "generationProvider": "bankr",
+    "generationModel": "claude-sonnet-4.6",
+    "generationMaxTokens": 1800,
+    "contractProvider": "bankr",
+    "contractModel": "claude-sonnet-4.6",
+    "contractMaxTokens": 1500,
+    "compileRepairMaxTokens": 1200,
+    "judgeProvider": "bankr",
+    "judgeModel": "claude-sonnet-4.6",
+    "judgeMaxTokens": 900,
+    "improvementProvider": "bankr",
+    "improvementModel": "claude-sonnet-4.6",
+    "improvementMaxTokens": 1400,
+    "propertyTestProvider": "bankr",
+    "propertyTestModel": "claude-sonnet-4.6",
+    "propertyTestMaxTokens": 1400,
+    "propertyTestRepairMaxTokens": 1200,
+    "optimizerRuns": 200,
+    "evmVersion": "cancun",
+    "solidityPragma": "^0.8.13",
+    "improvementEnabled": true,
+    "improvementsStartAtOrBelow": 4,
+    "propertyTestsEnabled": true,
+    "propertyTestsStartAtOrBelow": 4,
+    "propertyTestRepairAttempts": 1,
+    "battleUsefulnessMargin": 5,
+    "categories": [
+      "receipt-attestation",
+      "discovery-registry",
+      "conditional-settlement",
+      "auction-allocation"
+    ]
+  },
+  "startedAt": "2026-03-24T17:24:03.305Z",
+  "completedAt": "2026-03-24T18:05:16.521Z",
+  "runDirectory": "/Users/samuelzeller/conductor/mpp autocontract factory/vendor/idea-foundry/.data/bytecode-harness-v2/runs/748d24d1-0033-40b7-ac90-8c53efc7728c",
+  "reportPath": "/Users/samuelzeller/conductor/mpp autocontract factory/vendor/idea-foundry/.data/bytecode-harness-v2/runs/748d24d1-0033-40b7-ac90-8c53efc7728c/report.md",
+  "error": null,
+  "warnings": [],
+  "candidateIds": [
+    "d06df16e-2dda-49ca-b6a9-96dad9ef772d",
+    "3ad53d83-27e3-4fbe-80cf-086ae772ebc1",
+    "3ce53ea5-dcb5-4749-99c5-5b4187a49f92",
+    "c6880e27-82e0-4c8c-850a-944320a43a68",
+    "d1c6c045-c4d2-4489-a7d7-cfc99b4de479",
+    "ff84f91e-d4e3-424f-a773-c28544e970a6",
+    "bba7451d-a46c-413e-9c11-89f79c63b482",
+    "43c3119e-c71d-4543-80b4-7bfef5a8e258",
+    "a25bee05-3902-407a-a892-b3a6a362d688",
+    "4413d25b-5f3b-4167-8bfb-ff43cd958166",
+    "024b1b8a-3f72-4f05-a8a8-97ac78921be0",
+    "33dca149-055f-4a4f-8611-08ebc6c24f3c",
+    "27a905f1-dcdc-4fe9-959a-0819388d1402",
+    "6dac477e-628a-43fc-887b-663abee68047",
+    "55536eb3-1350-4f50-922e-479b40394b6d",
+    "d6040775-2d98-4846-a487-cce83ea9684f",
+    "9bbec6b5-da69-4ad1-a2cf-7045019411e5",
+    "6dff9efb-06dc-49d5-8823-ae0329f30af6",
+    "1a49fcee-cca5-4eef-83c6-4eb3bc2b8b7d",
+    "e2ea9d35-8f6b-46e7-a32c-95c25e9c264c",
+    "8a84eaa9-f029-4bcc-9b41-6b4ed7bab518",
+    "b45bb1da-b499-477b-b406-e2c58645c162",
+    "272ccb3a-bf35-44a2-a4e7-a8c4f584ac8b",
+    "27ee12a2-8bcf-471c-86d3-a4121632dd41",
+    "1823cb8b-73c3-4fbd-8736-2512c2fc05e7",
+    "c66e1e55-df77-4212-9907-6ae038310ce7",
+    "9f245502-e166-42a2-b135-550089a44445",
+    "79ca9de5-0fa6-41e4-99b6-9c03d26222f2",
+    "e44fbf57-5ba4-45d3-9ed6-4fa9bb19eba9",
+    "6a7a1b93-72f3-47ea-9e90-73abd7453e65",
+    "b89335d2-bbff-46aa-b3d6-923450875f81"
+  ],
+  "activeCandidateIds": [
+    "d06df16e-2dda-49ca-b6a9-96dad9ef772d",
+    "33dca149-055f-4a4f-8611-08ebc6c24f3c",
+    "272ccb3a-bf35-44a2-a4e7-a8c4f584ac8b",
+    "9f245502-e166-42a2-b135-550089a44445",
+    "c6880e27-82e0-4c8c-850a-944320a43a68"
+  ],
+  "failedCandidateIds": [
+    "e2ea9d35-8f6b-46e7-a32c-95c25e9c264c"
+  ],
+  "winnerCandidateIds": [
+    "d06df16e-2dda-49ca-b6a9-96dad9ef772d",
+    "33dca149-055f-4a4f-8611-08ebc6c24f3c",
+    "272ccb3a-bf35-44a2-a4e7-a8c4f584ac8b",
+    "9f245502-e166-42a2-b135-550089a44445",
+    "c6880e27-82e0-4c8c-850a-944320a43a68"
+  ],
+  "paretoFrontierCandidateIds": [
+    "d06df16e-2dda-49ca-b6a9-96dad9ef772d"
+  ],
+  "badgeWinners": {
+    "smallestValid": "33dca149-055f-4a4f-8611-08ebc6c24f3c",
+    "bestUtilityPerByte": "d06df16e-2dda-49ca-b6a9-96dad9ef772d",
+    "safest": "d06df16e-2dda-49ca-b6a9-96dad9ef772d",
+    "mostExtensible": "d06df16e-2dda-49ca-b6a9-96dad9ef772d"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "category": "receipt-attestation",
+      "startedAt": "2026-03-24T17:44:28.584Z",
+      "completedAt": "2026-03-24T17:44:28.599Z",
+      "seededCandidateIds": [
+        "d06df16e-2dda-49ca-b6a9-96dad9ef772d",
+        "bba7451d-a46c-413e-9c11-89f79c63b482",
+        "d1c6c045-c4d2-4489-a7d7-cfc99b4de479",
+        "43c3119e-c71d-4543-80b4-7bfef5a8e258",
+        "3ad53d83-27e3-4fbe-80cf-086ae772ebc1",
+        "3ce53ea5-dcb5-4749-99c5-5b4187a49f92",
+        "c6880e27-82e0-4c8c-850a-944320a43a68",
+        "ff84f91e-d4e3-424f-a773-c28544e970a6"
+      ],
+      "survivorCandidateIds": [
+        "d06df16e-2dda-49ca-b6a9-96dad9ef772d",
+        "d1c6c045-c4d2-4489-a7d7-cfc99b4de479",
+        "3ad53d83-27e3-4fbe-80cf-086ae772ebc1",
+        "c6880e27-82e0-4c8c-850a-944320a43a68"
+      ],
+      "pairings": [
+        {
+          "round": 1,
+          "category": "receipt-attestation",
+          "leftCandidateId": "d06df16e-2dda-49ca-b6a9-96dad9ef772d",
+          "leftVersionId": "v96559c65-c5b8-46ad-8b1c-38b5c996957e",
+          "rightCandidateId": "bba7451d-a46c-413e-9c11-89f79c63b482",
+          "rightVersionId": "vcf188eb6-aa73-4b10-bec7-d583275465c1",
+          "winnerCandidateId": "d06df16e-2dda-49ca-b6a9-96dad9ef772d",
+          "winnerVersionId": "v96559c65-c5b8-46ad-8b1c-38b5c996957e",
+          "loserCandidateId": "bba7451d-a46c-413e-9c11-89f79c63b482",
+          "decisionReason": "better utility-per-byte tie-break",
+          "improvementTrack": null,
+          "improvementAttempted": false,
+          "improvementAccepted": false,
+          "improvedVersionId": null,
+          "improvementRejectedReason": "deferred until category survivor count is 4 or lower"
+        },
+        {
+          "round": 1,
+          "category": "receipt-attestation",
+          "leftCandidateId": "d1c6c045-c4d2-4489-a7d7-cfc99b4de479",
+          "leftVersionId": "v8572120d-0468-4d3d-8dfd-30a59f7c7cb0",
+          "rightCandidateId": "43c3119e-c71d-4543-80b4-7bfef5a8e258",
+          "rightVersionId": "ve0d99fb9-174f-4f8f-bcf8-b3620b0644cb",
+          "winnerCandidateId": "d1c6c045-c4d2-4489-a7d7-cfc99b4de479",
+          "winnerVersionId": "v8572120d-0468-4d3d-8dfd-30a59f7c7cb0",
+          "loserCandidateId": "43c3119e-c71d-4543-80b4-7bfef5a8e258",
+          "decisionReason": "better utility-per-byte tie-break",
+          "improvementTrack": null,
+          "improvementAttempted": false,
+          "improvementAccepted": false,
+          "improvedVersionId": null,
+          "improvementRejectedReason": "deferred until category survivor count is 4 or lower"
+        },
+        {
+          "round": 1,
+          "category": "receipt-attestation",
+          "leftCandidateId": "3ad53d83-27e3-4fbe-80cf-086ae772ebc1",
+          "leftVersionId": "v77a389ec-c2c6-46ef-80b8-d106fbbb1c82",
+          "rightCandidateId": "3ce53ea5-dcb5-4749-99c5-5b4187a49f92",
+          "rightVersionId": "vaa81c958-b4e1-4520-9121-7067f3ad349c",
+          "winnerCandidateId": "3ad53d83-27e3-4fbe-80cf-086ae772ebc1",
+          "winnerVersionId": "v77a389ec-c2c6-46ef-80b8-d106fbbb1c82",
+          "loserCandidateId": "3ce53ea5-dcb5-4749-99c5-5b4187a49f92",
+          "decisionReason": "higher practical score",
+          "improvementTrack": null,
+          "improvementAttempted": false,
+          "improvementAccepted": false,
+          "improvedVersionId": null,
+          "improvementRejectedReason": "deferred until category survivor count is 4 or lower"
+        },
+        {
+          "round": 1,
+          "category": "receipt-attestation",
+          "leftCandidateId": "c6880e27-82e0-4c8c-850a-944320a43a68",
+          "leftVersionId": "vbca64276-e88d-4536-8d5f-eaff12543430",
+          "rightCandidateId": "ff84f91e-d4e3-424f-a773-c28544e970a6",
+          "rightVersionId": "v5b968944-2ef6-477c-9fe0-54b59ff075dd",
+          "winnerCandidateId": "c6880e27-82e0-4c8c-850a-944320a43a68",
+          "winnerVersionId": "vbca64276-e88d-4536-8d5f-eaff12543430",
+          "loserCandidateId": "ff84f91e-d4e3-424f-a773-c28544e970a6",
+          "decisionReason": "higher practical score",
+          "improvementTrack": null,
+          "improvementAttempted": false,
+          "improvementAccepted": false,
+          "improvedVersionId": null,
+          "improvementRejectedReason": "deferred until category survivor count is 4 or lower"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "category": "receipt-attestation",
+      "startedAt": "2026-03-24T17:46:57.104Z",
+      "completedAt": "2026-03-24T17:48:36.868Z",
+      "seededCandidateIds": [
+        "d06df16e-2dda-49ca-b6a9-96dad9ef772d",
+        "d1c6c045-c4d2-4489-a7d7-cfc99b4de479",
+        "c6880e27-82e0-4c8c-850a-944320a43a68",
+        "3ad53d83-27e3-4fbe-80cf-086ae772ebc1"
+      ],
+      "survivorCandidateIds": [
+        "d06df16e-2dda-49ca-b6a9-96dad9ef772d",
+        "c6880e27-82e0-4c8c-850a-944320a43a68"
+      ],
+      "pairings": [
+        {
+          "round": 2,
+          "category": "receipt-attestation",
+          "leftCandidateId": "d06df16e-2dda-49ca-b6a9-96dad9ef772d",
+          "leftVersionId": "v96559c65-c5b8-46ad-8b1c-38b5c996957e",
+          "rightCandidateId": "d1c6c045-c4d2-4489-a7d7-cfc99b4de479",
+          "rightVersionId": "v8572120d-0468-4d3d-8dfd-30a59f7c7cb0",
+          "winnerCandidateId": "d06df16e-2dda-49ca-b6a9-96dad9ef772d",
+          "winnerVersionId": "v4433b486-f9bc-43ef-b922-06591cbb5d43",
+          "loserCandidateId": "d1c6c045-c4d2-4489-a7d7-cfc99b4de479",
+          "decisionReason": "better utility-per-byte tie-break",
+          "improvementTrack": "composability",
+          "improvementAttempted": true,
+          "improvementAccepted": true,
+          "improvedVersionId": "v4433b486-f9bc-43ef-b922-06591cbb5d43",
+          "improvementRejectedReason": null
+        },
+        {
+          "round": 2,
+          "category": "receipt-attestation",
+          "leftCandidateId": "c6880e27-82e0-4c8c-850a-944320a43a68",
+          "leftVersionId": "vbca64276-e88d-4536-8d5f-eaff12543430",
+          "rightCandidateId": "3ad53d83-27e3-4fbe-80cf-086ae772ebc1",
+          "rightVersionId": "v77a389ec-c2c6-46ef-80b8-d106fbbb1c82",
+          "winnerCandidateId": "c6880e27-82e0-4c8c-850a-944320a43a68",
+          "winnerVersionId": "vbca64276-e88d-4536-8d5f-eaff12543430",
+          "loserCandidateId": "3ad53d83-27e3-4fbe-80cf-086ae772ebc1",
+          "decisionReason": "higher practical score",
+          "improvementTrack": "security",
+          "improvementAttempted": true,
+          "improvementAccepted": false,
+          "improvedVersionId": "v1dc39368-2749-4d37-a218-ed01e03d2410",
+          "improvementRejectedReason": "runtime bytecode exceeded cap"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "category": "discovery-registry",
+      "startedAt": "2026-03-24T17:48:36.870Z",
+      "completedAt": "2026-03-24T17:48:36.877Z",
+      "seededCandidateIds": [
+        "024b1b8a-3f72-4f05-a8a8-97ac78921be0",
+        "a25bee05-3902-407a-a892-b3a6a362d688",
+        "4413d25b-5f3b-4167-8bfb-ff43cd958166",
+        "33dca149-055f-4a4f-8611-08ebc6c24f3c",
+        "6dac477e-628a-43fc-887b-663abee68047",
+        "55536eb3-1350-4f50-922e-479b40394b6d",
+        "d6040775-2d98-4846-a487-cce83ea9684f",
+        "27a905f1-dcdc-4fe9-959a-0819388d1402"
+      ],
+      "survivorCandidateIds": [
+        "a25bee05-3902-407a-a892-b3a6a362d688",
+        "33dca149-055f-4a4f-8611-08ebc6c24f3c",
+        "6dac477e-628a-43fc-887b-663abee68047",
+        "d6040775-2d98-4846-a487-cce83ea9684f"
+      ],
+      "pairings": [
+        {
+          "round": 3,
+          "category": "discovery-registry",
+          "leftCandidateId": "024b1b8a-3f72-4f05-a8a8-97ac78921be0",
+          "leftVersionId": "v939d8d84-850a-49f6-9cd5-3948565a6ac3",
+          "rightCandidateId": "a25bee05-3902-407a-a892-b3a6a362d688",
+          "rightVersionId": "v991e9bea-bca1-4331-9826-835eefcefcd2",
+          "winnerCandidateId": "a25bee05-3902-407a-a892-b3a6a362d688",
+          "winnerVersionId": "v991e9bea-bca1-4331-9826-835eefcefcd2",
+          "loserCandidateId": "024b1b8a-3f72-4f05-a8a8-97ac78921be0",
+          "decisionReason": "better utility-per-byte tie-break",
+          "improvementTrack": null,
+          "improvementAttempted": false,
+          "improvementAccepted": false,
+          "improvedVersionId": null,
+          "improvementRejectedReason": "deferred until category survivor count is 4 or lower"
+        },
+        {
+          "round": 3,
+          "category": "discovery-registry",
+          "leftCandidateId": "4413d25b-5f3b-4167-8bfb-ff43cd958166",
+          "leftVersionId": "v852c779e-7791-4d34-9e12-1247d2afe47e",
+          "rightCandidateId": "33dca149-055f-4a4f-8611-08ebc6c24f3c",
+          "rightVersionId": "vfa86d53b-aefc-4a74-be35-1fc77ff0d7dc",
+          "winnerCandidateId": "33dca149-055f-4a4f-8611-08ebc6c24f3c",
+          "winnerVersionId": "vfa86d53b-aefc-4a74-be35-1fc77ff0d7dc",
+          "loserCandidateId": "4413d25b-5f3b-4167-8bfb-ff43cd958166",
+          "decisionReason": "better utility-per-byte tie-break",
+          "improvementTrack": null,
+          "improvementAttempted": false,
+          "improvementAccepted": false,
+          "improvedVersionId": null,
+          "improvementRejectedReason": "deferred until category survivor count is 4 or lower"
+        },
+        {
+          "round": 3,
+          "category": "discovery-registry",
+          "leftCandidateId": "6dac477e-628a-43fc-887b-663abee68047",
+          "leftVersionId": "v58be7bd5-287e-4ee8-aaeb-a70291bbf6fa",
+          "rightCandidateId": "55536eb3-1350-4f50-922e-479b40394b6d",
+          "rightVersionId": "vee61971c-0d00-418f-a9fd-e0cfa91f383b",
+          "winnerCandidateId": "6dac477e-628a-43fc-887b-663abee68047",
+          "winnerVersionId": "v58be7bd5-287e-4ee8-aaeb-a70291bbf6fa",
+          "loserCandidateId": "55536eb3-1350-4f50-922e-479b40394b6d",
+          "decisionReason": "better utility-per-byte tie-break",
+          "improvementTrack": null,
+          "improvementAttempted": false,
+          "improvementAccepted": false,
+          "improvedVersionId": null,
+          "improvementRejectedReason": "deferred until category survivor count is 4 or lower"
+        },
+        {
+          "round": 3,
+          "category": "discovery-registry",
+          "leftCandidateId": "d6040775-2d98-4846-a487-cce83ea9684f",
+          "leftVersionId": "vb7329633-a5d3-43f0-83f1-52cce8f56ae9",
+          "rightCandidateId": "27a905f1-dcdc-4fe9-959a-0819388d1402",
+          "rightVersionId": "v337ae647-73bc-4a67-9a48-ad19ca04c2ce",
+          "winnerCandidateId": "d6040775-2d98-4846-a487-cce83ea9684f",
+          "winnerVersionId": "vb7329633-a5d3-43f0-83f1-52cce8f56ae9",
+          "loserCandidateId": "27a905f1-dcdc-4fe9-959a-0819388d1402",
+          "decisionReason": "higher practical score",
+          "improvementTrack": null,
+          "improvementAttempted": false,
+          "improvementAccepted": false,
+          "improvedVersionId": null,
+          "improvementRejectedReason": "deferred until category survivor count is 4 or lower"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "category": "discovery-registry",
+      "startedAt": "2026-03-24T17:50:52.057Z",
+      "completedAt": "2026-03-24T17:53:01.849Z",
+      "seededCandidateIds": [
+        "a25bee05-3902-407a-a892-b3a6a362d688",
+        "33dca149-055f-4a4f-8611-08ebc6c24f3c",
+        "6dac477e-628a-43fc-887b-663abee68047",
+        "d6040775-2d98-4846-a487-cce83ea9684f"
+      ],
+      "survivorCandidateIds": [
+        "33dca149-055f-4a4f-8611-08ebc6c24f3c",
+        "6dac477e-628a-43fc-887b-663abee68047"
+      ],
+      "pairings": [
+        {
+          "round": 4,
+          "category": "discovery-registry",
+          "leftCandidateId": "a25bee05-3902-407a-a892-b3a6a362d688",
+          "leftVersionId": "v991e9bea-bca1-4331-9826-835eefcefcd2",
+          "rightCandidateId": "33dca149-055f-4a4f-8611-08ebc6c24f3c",
+          "rightVersionId": "vfa86d53b-aefc-4a74-be35-1fc77ff0d7dc",
+          "winnerCandidateId": "33dca149-055f-4a4f-8611-08ebc6c24f3c",
+          "winnerVersionId": "vfa86d53b-aefc-4a74-be35-1fc77ff0d7dc",
+          "loserCandidateId": "a25bee05-3902-407a-a892-b3a6a362d688",
+          "decisionReason": "better utility-per-byte tie-break",
+          "improvementTrack": "composability",
+          "improvementAttempted": true,
+          "improvementAccepted": false,
+          "improvedVersionId": "v34ac62cb-48d5-4eaf-848c-7ffb10bf59d2",
+          "improvementRejectedReason": "improvement lost battle: higher usefulness score"
+        },
+        {
+          "round": 4,
+          "category": "discovery-registry",
+          "leftCandidateId": "6dac477e-628a-43fc-887b-663abee68047",
+          "leftVersionId": "v58be7bd5-287e-4ee8-aaeb-a70291bbf6fa",
+          "rightCandidateId": "d6040775-2d98-4846-a487-cce83ea9684f",
+          "rightVersionId": "vb7329633-a5d3-43f0-83f1-52cce8f56ae9",
+          "winnerCandidateId": "6dac477e-628a-43fc-887b-663abee68047",
+          "winnerVersionId": "v58be7bd5-287e-4ee8-aaeb-a70291bbf6fa",
+          "loserCandidateId": "d6040775-2d98-4846-a487-cce83ea9684f",
+          "decisionReason": "higher practical score",
+          "improvementTrack": "composability",
+          "improvementAttempted": true,
+          "improvementAccepted": false,
+          "improvedVersionId": "v2ea403a4-455e-4249-bb71-bf879eee687c",
+          "improvementRejectedReason": "improvement lost battle: higher usefulness score"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "category": "discovery-registry",
+      "startedAt": "2026-03-24T17:53:01.850Z",
+      "completedAt": "2026-03-24T17:53:54.533Z",
+      "seededCandidateIds": [
+        "33dca149-055f-4a4f-8611-08ebc6c24f3c",
+        "6dac477e-628a-43fc-887b-663abee68047"
+      ],
+      "survivorCandidateIds": [
+        "33dca149-055f-4a4f-8611-08ebc6c24f3c"
+      ],
+      "pairings": [
+        {
+          "round": 5,
+          "category": "discovery-registry",
+          "leftCandidateId": "33dca149-055f-4a4f-8611-08ebc6c24f3c",
+          "leftVersionId": "vfa86d53b-aefc-4a74-be35-1fc77ff0d7dc",
+          "rightCandidateId": "6dac477e-628a-43fc-887b-663abee68047",
+          "rightVersionId": "v58be7bd5-287e-4ee8-aaeb-a70291bbf6fa",
+          "winnerCandidateId": "33dca149-055f-4a4f-8611-08ebc6c24f3c",
+          "winnerVersionId": "vb7e83fa4-972a-4d7f-89dd-30b5c615d2d7",
+          "loserCandidateId": "6dac477e-628a-43fc-887b-663abee68047",
+          "decisionReason": "better utility-per-byte tie-break",
+          "improvementTrack": "composability",
+          "improvementAttempted": true,
+          "improvementAccepted": true,
+          "improvedVersionId": "vb7e83fa4-972a-4d7f-89dd-30b5c615d2d7",
+          "improvementRejectedReason": null
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "category": "conditional-settlement",
+      "startedAt": "2026-03-24T17:53:54.536Z",
+      "completedAt": "2026-03-24T17:53:54.547Z",
+      "seededCandidateIds": [
+        "272ccb3a-bf35-44a2-a4e7-a8c4f584ac8b",
+        "8a84eaa9-f029-4bcc-9b41-6b4ed7bab518",
+        "6dff9efb-06dc-49d5-8823-ae0329f30af6",
+        "1a49fcee-cca5-4eef-83c6-4eb3bc2b8b7d",
+        "b45bb1da-b499-477b-b406-e2c58645c162",
+        "27ee12a2-8bcf-471c-86d3-a4121632dd41",
+        "9bbec6b5-da69-4ad1-a2cf-7045019411e5"
+      ],
+      "survivorCandidateIds": [
+        "272ccb3a-bf35-44a2-a4e7-a8c4f584ac8b",
+        "8a84eaa9-f029-4bcc-9b41-6b4ed7bab518",
+        "1a49fcee-cca5-4eef-83c6-4eb3bc2b8b7d",
+        "27ee12a2-8bcf-471c-86d3-a4121632dd41"
+      ],
+      "pairings": [
+        {
+          "round": 6,
+          "category": "conditional-settlement",
+          "leftCandidateId": "272ccb3a-bf35-44a2-a4e7-a8c4f584ac8b",
+          "leftVersionId": "v783ebd45-be24-4c8f-98fe-bea6a9127e35",
+          "rightCandidateId": null,
+          "rightVersionId": null,
+          "winnerCandidateId": "272ccb3a-bf35-44a2-a4e7-a8c4f584ac8b",
+          "winnerVersionId": "v783ebd45-be24-4c8f-98fe-bea6a9127e35",
+          "loserCandidateId": null,
+          "decisionReason": "bye",
+          "improvementTrack": null,
+          "improvementAttempted": false,
+          "improvementAccepted": false,
+          "improvedVersionId": null,
+          "improvementRejectedReason": "deferred until category survivor count is 4 or lower"
+        },
+        {
+          "round": 6,
+          "category": "conditional-settlement",
+          "leftCandidateId": "8a84eaa9-f029-4bcc-9b41-6b4ed7bab518",
+          "leftVersionId": "vf7e56c89-e964-4a79-a4c5-fb11cbb63210",
+          "rightCandidateId": "6dff9efb-06dc-49d5-8823-ae0329f30af6",
+          "rightVersionId": "vdeab5882-f5d6-4807-90e8-7c02a6bdfe9e",
+          "winnerCandidateId": "8a84eaa9-f029-4bcc-9b41-6b4ed7bab518",
+          "winnerVersionId": "vf7e56c89-e964-4a79-a4c5-fb11cbb63210",
+          "loserCandidateId": "6dff9efb-06dc-49d5-8823-ae0329f30af6",
+          "decisionReason": "higher practical score",
+          "improvementTrack": null,
+          "improvementAttempted": false,
+          "improvementAccepted": false,
+          "improvedVersionId": null,
+          "improvementRejectedReason": "deferred until category survivor count is 4 or lower"
+        },
+        {
+          "round": 6,
+          "category": "conditional-settlement",
+          "leftCandidateId": "1a49fcee-cca5-4eef-83c6-4eb3bc2b8b7d",
+          "leftVersionId": "v8c2a33f1-c9e6-4205-9768-de8dc525205a",
+          "rightCandidateId": "b45bb1da-b499-477b-b406-e2c58645c162",
+          "rightVersionId": "vd6b69af1-e594-4522-849d-61545540aa39",
+          "winnerCandidateId": "1a49fcee-cca5-4eef-83c6-4eb3bc2b8b7d",
+          "winnerVersionId": "v8c2a33f1-c9e6-4205-9768-de8dc525205a",
+          "loserCandidateId": "b45bb1da-b499-477b-b406-e2c58645c162",
+          "decisionReason": "better utility-per-byte tie-break",
+          "improvementTrack": null,
+          "improvementAttempted": false,
+          "improvementAccepted": false,
+          "improvedVersionId": null,
+          "improvementRejectedReason": "deferred until category survivor count is 4 or lower"
+        },
+        {
+          "round": 6,
+          "category": "conditional-settlement",
+          "leftCandidateId": "27ee12a2-8bcf-471c-86d3-a4121632dd41",
+          "leftVersionId": "v0dd2eb92-c693-4947-a015-938e921912b5",
+          "rightCandidateId": "9bbec6b5-da69-4ad1-a2cf-7045019411e5",
+          "rightVersionId": "vffd65871-8f17-4059-80dc-0f4a99b4c2d5",
+          "winnerCandidateId": "27ee12a2-8bcf-471c-86d3-a4121632dd41",
+          "winnerVersionId": "v0dd2eb92-c693-4947-a015-938e921912b5",
+          "loserCandidateId": "9bbec6b5-da69-4ad1-a2cf-7045019411e5",
+          "decisionReason": "higher practical score",
+          "improvementTrack": null,
+          "improvementAttempted": false,
+          "improvementAccepted": false,
+          "improvedVersionId": null,
+          "improvementRejectedReason": "deferred until category survivor count is 4 or lower"
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "category": "conditional-settlement",
+      "startedAt": "2026-03-24T17:56:28.782Z",
+      "completedAt": "2026-03-24T17:59:03.439Z",
+      "seededCandidateIds": [
+        "272ccb3a-bf35-44a2-a4e7-a8c4f584ac8b",
+        "8a84eaa9-f029-4bcc-9b41-6b4ed7bab518",
+        "27ee12a2-8bcf-471c-86d3-a4121632dd41",
+        "1a49fcee-cca5-4eef-83c6-4eb3bc2b8b7d"
+      ],
+      "survivorCandidateIds": [
+        "272ccb3a-bf35-44a2-a4e7-a8c4f584ac8b",
+        "27ee12a2-8bcf-471c-86d3-a4121632dd41"
+      ],
+      "pairings": [
+        {
+          "round": 7,
+          "category": "conditional-settlement",
+          "leftCandidateId": "272ccb3a-bf35-44a2-a4e7-a8c4f584ac8b",
+          "leftVersionId": "v783ebd45-be24-4c8f-98fe-bea6a9127e35",
+          "rightCandidateId": "8a84eaa9-f029-4bcc-9b41-6b4ed7bab518",
+          "rightVersionId": "vf7e56c89-e964-4a79-a4c5-fb11cbb63210",
+          "winnerCandidateId": "272ccb3a-bf35-44a2-a4e7-a8c4f584ac8b",
+          "winnerVersionId": "v783ebd45-be24-4c8f-98fe-bea6a9127e35",
+          "loserCandidateId": "8a84eaa9-f029-4bcc-9b41-6b4ed7bab518",
+          "decisionReason": "higher practical score",
+          "improvementTrack": "composability",
+          "improvementAttempted": true,
+          "improvementAccepted": false,
+          "improvedVersionId": "v44f50b23-585b-418b-a67d-11449d6222b3",
+          "improvementRejectedReason": "improvement lost battle: higher usefulness score"
+        },
+        {
+          "round": 7,
+          "category": "conditional-settlement",
+          "leftCandidateId": "27ee12a2-8bcf-471c-86d3-a4121632dd41",
+          "leftVersionId": "v0dd2eb92-c693-4947-a015-938e921912b5",
+          "rightCandidateId": "1a49fcee-cca5-4eef-83c6-4eb3bc2b8b7d",
+          "rightVersionId": "v8c2a33f1-c9e6-4205-9768-de8dc525205a",
+          "winnerCandidateId": "27ee12a2-8bcf-471c-86d3-a4121632dd41",
+          "winnerVersionId": "vb79adba8-8328-4800-9cd5-1f36adff8cff",
+          "loserCandidateId": "1a49fcee-cca5-4eef-83c6-4eb3bc2b8b7d",
+          "decisionReason": "higher practical score",
+          "improvementTrack": "security",
+          "improvementAttempted": true,
+          "improvementAccepted": true,
+          "improvedVersionId": "vb79adba8-8328-4800-9cd5-1f36adff8cff",
+          "improvementRejectedReason": null
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "category": "conditional-settlement",
+      "startedAt": "2026-03-24T17:59:03.441Z",
+      "completedAt": "2026-03-24T17:59:58.745Z",
+      "seededCandidateIds": [
+        "272ccb3a-bf35-44a2-a4e7-a8c4f584ac8b",
+        "27ee12a2-8bcf-471c-86d3-a4121632dd41"
+      ],
+      "survivorCandidateIds": [
+        "272ccb3a-bf35-44a2-a4e7-a8c4f584ac8b"
+      ],
+      "pairings": [
+        {
+          "round": 8,
+          "category": "conditional-settlement",
+          "leftCandidateId": "272ccb3a-bf35-44a2-a4e7-a8c4f584ac8b",
+          "leftVersionId": "v783ebd45-be24-4c8f-98fe-bea6a9127e35",
+          "rightCandidateId": "27ee12a2-8bcf-471c-86d3-a4121632dd41",
+          "rightVersionId": "vb79adba8-8328-4800-9cd5-1f36adff8cff",
+          "winnerCandidateId": "272ccb3a-bf35-44a2-a4e7-a8c4f584ac8b",
+          "winnerVersionId": "v783ebd45-be24-4c8f-98fe-bea6a9127e35",
+          "loserCandidateId": "27ee12a2-8bcf-471c-86d3-a4121632dd41",
+          "decisionReason": "higher practical score",
+          "improvementTrack": "composability",
+          "improvementAttempted": true,
+          "improvementAccepted": false,
+          "improvedVersionId": "v4e9d48d0-0422-4ca5-b512-742330cbd752",
+          "improvementRejectedReason": "improvement lost battle: higher usefulness score"
+        }
+      ]
+    },
+    {
+      "round": 9,
+      "category": "auction-allocation",
+      "startedAt": "2026-03-24T17:59:58.748Z",
+      "completedAt": "2026-03-24T17:59:58.756Z",
+      "seededCandidateIds": [
+        "9f245502-e166-42a2-b135-550089a44445",
+        "e44fbf57-5ba4-45d3-9ed6-4fa9bb19eba9",
+        "b89335d2-bbff-46aa-b3d6-923450875f81",
+        "c66e1e55-df77-4212-9907-6ae038310ce7",
+        "1823cb8b-73c3-4fbd-8736-2512c2fc05e7",
+        "6a7a1b93-72f3-47ea-9e90-73abd7453e65",
+        "79ca9de5-0fa6-41e4-99b6-9c03d26222f2"
+      ],
+      "survivorCandidateIds": [
+        "9f245502-e166-42a2-b135-550089a44445",
+        "e44fbf57-5ba4-45d3-9ed6-4fa9bb19eba9",
+        "c66e1e55-df77-4212-9907-6ae038310ce7",
+        "6a7a1b93-72f3-47ea-9e90-73abd7453e65"
+      ],
+      "pairings": [
+        {
+          "round": 9,
+          "category": "auction-allocation",
+          "leftCandidateId": "9f245502-e166-42a2-b135-550089a44445",
+          "leftVersionId": "v218f68a4-fd01-4382-8c72-2f3b81d8ceb8",
+          "rightCandidateId": null,
+          "rightVersionId": null,
+          "winnerCandidateId": "9f245502-e166-42a2-b135-550089a44445",
+          "winnerVersionId": "v218f68a4-fd01-4382-8c72-2f3b81d8ceb8",
+          "loserCandidateId": null,
+          "decisionReason": "bye",
+          "improvementTrack": null,
+          "improvementAttempted": false,
+          "improvementAccepted": false,
+          "improvedVersionId": null,
+          "improvementRejectedReason": "deferred until category survivor count is 4 or lower"
+        },
+        {
+          "round": 9,
+          "category": "auction-allocation",
+          "leftCandidateId": "e44fbf57-5ba4-45d3-9ed6-4fa9bb19eba9",
+          "leftVersionId": "v4cfe2312-f893-4588-b99f-b1defd60d85e",
+          "rightCandidateId": "b89335d2-bbff-46aa-b3d6-923450875f81",
+          "rightVersionId": "vf466fa97-6b15-4138-9f2a-1ff242abb779",
+          "winnerCandidateId": "e44fbf57-5ba4-45d3-9ed6-4fa9bb19eba9",
+          "winnerVersionId": "v4cfe2312-f893-4588-b99f-b1defd60d85e",
+          "loserCandidateId": "b89335d2-bbff-46aa-b3d6-923450875f81",
+          "decisionReason": "higher practical score",
+          "improvementTrack": null,
+          "improvementAttempted": false,
+          "improvementAccepted": false,
+          "improvedVersionId": null,
+          "improvementRejectedReason": "deferred until category survivor count is 4 or lower"
+        },
+        {
+          "round": 9,
+          "category": "auction-allocation",
+          "leftCandidateId": "c66e1e55-df77-4212-9907-6ae038310ce7",
+          "leftVersionId": "v31de518c-5ce1-4c24-a58c-edf57f3258d9",
+          "rightCandidateId": "1823cb8b-73c3-4fbd-8736-2512c2fc05e7",
+          "rightVersionId": "v8d80bdc8-6c9c-4371-ad40-febbec9f3ef1",
+          "winnerCandidateId": "c66e1e55-df77-4212-9907-6ae038310ce7",
+          "winnerVersionId": "v31de518c-5ce1-4c24-a58c-edf57f3258d9",
+          "loserCandidateId": "1823cb8b-73c3-4fbd-8736-2512c2fc05e7",
+          "decisionReason": "left-side default tie-break",
+          "improvementTrack": null,
+          "improvementAttempted": false,
+          "improvementAccepted": false,
+          "improvedVersionId": null,
+          "improvementRejectedReason": "deferred until category survivor count is 4 or lower"
+        },
+        {
+          "round": 9,
+          "category": "auction-allocation",
+          "leftCandidateId": "6a7a1b93-72f3-47ea-9e90-73abd7453e65",
+          "leftVersionId": "v59887568-36a5-4af1-b09e-d1c2dd9bd817",
+          "rightCandidateId": "79ca9de5-0fa6-41e4-99b6-9c03d26222f2",
+          "rightVersionId": "v60ed03a0-a560-440d-9679-2fbcf4a567b2",
+          "winnerCandidateId": "6a7a1b93-72f3-47ea-9e90-73abd7453e65",
+          "winnerVersionId": "v59887568-36a5-4af1-b09e-d1c2dd9bd817",
+          "loserCandidateId": "79ca9de5-0fa6-41e4-99b6-9c03d26222f2",
+          "decisionReason": "higher practical score",
+          "improvementTrack": null,
+          "improvementAttempted": false,
+          "improvementAccepted": false,
+          "improvedVersionId": null,
+          "improvementRejectedReason": "deferred until category survivor count is 4 or lower"
+        }
+      ]
+    },
+    {
+      "round": 10,
+      "category": "auction-allocation",
+      "startedAt": "2026-03-24T18:02:29.016Z",
+      "completedAt": "2026-03-24T18:04:20.135Z",
+      "seededCandidateIds": [
+        "9f245502-e166-42a2-b135-550089a44445",
+        "e44fbf57-5ba4-45d3-9ed6-4fa9bb19eba9",
+        "c66e1e55-df77-4212-9907-6ae038310ce7",
+        "6a7a1b93-72f3-47ea-9e90-73abd7453e65"
+      ],
+      "survivorCandidateIds": [
+        "9f245502-e166-42a2-b135-550089a44445",
+        "c66e1e55-df77-4212-9907-6ae038310ce7"
+      ],
+      "pairings": [
+        {
+          "round": 10,
+          "category": "auction-allocation",
+          "leftCandidateId": "9f245502-e166-42a2-b135-550089a44445",
+          "leftVersionId": "v218f68a4-fd01-4382-8c72-2f3b81d8ceb8",
+          "rightCandidateId": "e44fbf57-5ba4-45d3-9ed6-4fa9bb19eba9",
+          "rightVersionId": "v4cfe2312-f893-4588-b99f-b1defd60d85e",
+          "winnerCandidateId": "9f245502-e166-42a2-b135-550089a44445",
+          "winnerVersionId": "v218f68a4-fd01-4382-8c72-2f3b81d8ceb8",
+          "loserCandidateId": "e44fbf57-5ba4-45d3-9ed6-4fa9bb19eba9",
+          "decisionReason": "better utility-per-byte tie-break",
+          "improvementTrack": "composability",
+          "improvementAttempted": true,
+          "improvementAccepted": false,
+          "improvedVersionId": "vc4b5a6ca-e44a-45b9-a6f4-d1227d2a4763",
+          "improvementRejectedReason": "runtime bytecode exceeded cap"
+        },
+        {
+          "round": 10,
+          "category": "auction-allocation",
+          "leftCandidateId": "c66e1e55-df77-4212-9907-6ae038310ce7",
+          "leftVersionId": "v31de518c-5ce1-4c24-a58c-edf57f3258d9",
+          "rightCandidateId": "6a7a1b93-72f3-47ea-9e90-73abd7453e65",
+          "rightVersionId": "v59887568-36a5-4af1-b09e-d1c2dd9bd817",
+          "winnerCandidateId": "c66e1e55-df77-4212-9907-6ae038310ce7",
+          "winnerVersionId": "v31de518c-5ce1-4c24-a58c-edf57f3258d9",
+          "loserCandidateId": "6a7a1b93-72f3-47ea-9e90-73abd7453e65",
+          "decisionReason": "higher practical score",
+          "improvementTrack": "security",
+          "improvementAttempted": true,
+          "improvementAccepted": false,
+          "improvedVersionId": "v7797bc64-11af-4044-8a6a-fc410d23d908",
+          "improvementRejectedReason": "runtime bytecode exceeded cap"
+        }
+      ]
+    },
+    {
+      "round": 11,
+      "category": "auction-allocation",
+      "startedAt": "2026-03-24T18:04:20.138Z",
+      "completedAt": "2026-03-24T18:05:16.497Z",
+      "seededCandidateIds": [
+        "9f245502-e166-42a2-b135-550089a44445",
+        "c66e1e55-df77-4212-9907-6ae038310ce7"
+      ],
+      "survivorCandidateIds": [
+        "9f245502-e166-42a2-b135-550089a44445"
+      ],
+      "pairings": [
+        {
+          "round": 11,
+          "category": "auction-allocation",
+          "leftCandidateId": "9f245502-e166-42a2-b135-550089a44445",
+          "leftVersionId": "v218f68a4-fd01-4382-8c72-2f3b81d8ceb8",
+          "rightCandidateId": "c66e1e55-df77-4212-9907-6ae038310ce7",
+          "rightVersionId": "v31de518c-5ce1-4c24-a58c-edf57f3258d9",
+          "winnerCandidateId": "9f245502-e166-42a2-b135-550089a44445",
+          "winnerVersionId": "v218f68a4-fd01-4382-8c72-2f3b81d8ceb8",
+          "loserCandidateId": "c66e1e55-df77-4212-9907-6ae038310ce7",
+          "decisionReason": "higher practical score",
+          "improvementTrack": "composability",
+          "improvementAttempted": true,
+          "improvementAccepted": false,
+          "improvedVersionId": "v0cd6259b-800b-44b9-9046-8e3e3869b1f8",
+          "improvementRejectedReason": "improvement lost battle: higher usefulness score"
+        }
+      ]
+    }
+  ],
+  "categoryTargets": {
+    "receipt-attestation": 2,
+    "discovery-registry": 1,
+    "conditional-settlement": 1,
+    "auction-allocation": 1
+  },
+  "failureMemoryPath": "/Users/samuelzeller/conductor/mpp autocontract factory/vendor/idea-foundry/.data/bytecode-harness-v2/failure-memory.json"
+}

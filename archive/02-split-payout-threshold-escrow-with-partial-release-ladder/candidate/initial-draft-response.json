@@ -1,0 +1,33 @@
+{
+  "status": 200,
+  "statusText": "OK",
+  "headers": {
+    "connection": "keep-alive",
+    "content-length": "3742",
+    "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+    "content-type": "application/json; charset=utf-8",
+    "cross-origin-opener-policy": "same-origin",
+    "cross-origin-resource-policy": "same-origin",
+    "date": "Wed, 25 Mar 2026 01:45:10 GMT",
+    "etag": "W/\"e9e-kbuEnuHVo3D5BWQqGhwET65ylRk\"",
+    "origin-agent-cluster": "?1",
+    "ratelimit-limit": "20",
+    "ratelimit-policy": "20;w=60",
+    "ratelimit-remaining": "17",
+    "ratelimit-reset": "43",
+    "referrer-policy": "no-referrer",
+    "strict-transport-security": "max-age=31536000; includeSubDomains",
+    "x-content-type-options": "nosniff",
+    "x-dns-prefetch-control": "off",
+    "x-download-options": "noopen",
+    "x-fallback": "false",
+    "x-frame-options": "SAMEORIGIN",
+    "x-permitted-cross-domain-policies": "none",
+    "x-provider": "vertex-claude",
+    "x-provider-request-id": "msg_vrtx_01BmSBUDsoX5YQZSoDGsJ7xL",
+    "x-xss-protection": "0"
+  },
+  "body": "{\"id\":\"chatcmpl-vaA3F72PF8HQSFaFRluRj\",\"object\":\"chat.completion\",\"created\":1774403110,\"model\":\"claude-sonnet-4.6\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```json\\n{\\n  \\\"title\\\": \\\"split-payout threshold escrow with partial release ladder\\\",\\n  \\\"contractName\\\": \\\"SplitEscrow\\\",\\n  \\\"rationale\\\": \\\"Single escrow slot per depositor (keccak id). Arbiter writes split balances atomically in settle(); both parties pull via withdraw(). Refund path opens after deadline. No reentrancy risk on settle because no transfers occur there. Packed struct (amount uint128, deadline uint64, score uint8, settled bool = 192 bits + addresses) minimizes storage. No string errors, no getters, no redundant events beyond the minimum needed to reconstruct state offchain. Immutables not used because escrow is per-call not per-deploy.\\\",\\n  \\\"solidity\\\": \\\"// SPDX-License-Identifier: MIT\\\\npragma solidity ^0.8.13;\\\\n\\\\ncontract SplitEscrow {\\\\n    struct Escrow {\\\\n        address depositor;\\\\n        address beneficiary;\\\\n        address arbiter;\\\\n        uint128 amount;\\\\n        uint64  deadline;\\\\n        uint8   threshold;\\\\n        bool    settled;\\\\n    }\\\\n\\\\n    mapping(bytes32 => Escrow)  public escrows;\\\\n    mapping(address => uint256) public claimable;\\\\n\\\\n    event Deposited(bytes32 indexed id, address indexed depositor, uint128 amount, uint64 deadline);\\\\n    event Settled(bytes32 indexed id, uint128 beneficiaryAmt, uint128 depositorAmt);\\\\n    event Withdrawn(address indexed who, uint256 amount);\\\\n\\\\n    function deposit(\\\\n        address beneficiary,\\\\n        address arbiter,\\\\n        uint8   threshold,\\\\n        uint64  deadline\\\\n    ) external payable returns (bytes32 id) {\\\\n        require(msg.value > 0 && deadline > block.timestamp);\\\\n        id = keccak256(abi.encode(msg.sender, beneficiary, arbiter, threshold, deadline, block.number));\\\\n        require(escrows[id].amount == 0);\\\\n        escrows[id] = Escrow({\\\\n            depositor:   msg.sender,\\\\n            beneficiary: beneficiary,\\\\n            arbiter:     arbiter,\\\\n            amount:      uint128(msg.value),\\\\n            deadline:    deadline,\\\\n            threshold:   threshold,\\\\n            settled:     false\\\\n        });\\\\n        emit Deposited(id, msg.sender, uint128(msg.value), deadline);\\\\n    }\\\\n\\\\n    function settle(bytes32 id, uint8 score) external {\\\\n        Escrow storage e = escrows[id];\\\\n        require(msg.sender == e.arbiter);\\\\n        require(!e.settled);\\\\n        require(block.timestamp <= e.deadline);\\\\n        e.settled = true;\\\\n        uint128 amt = e.amount;\\\\n        uint128 beneficiaryAmt = uint128(uint256(amt) * score / 100);\\\\n        uint128 depositorAmt   = amt - beneficiaryAmt;\\\\n        if (beneficiaryAmt > 0) claimable[e.beneficiary] += beneficiaryAmt;\\\\n        if (depositorAmt  > 0) claimable[e.depositor]   += depositorAmt;\\\\n        emit Settled(id, beneficiaryAmt, depositorAmt);\\\\n    }\\\\n\\\\n    function refund(bytes32 id) external {\\\\n        Escrow storage e = escrows[id];\\\\n        require(msg.sender == e.depositor);\\\\n        require(!e.settled);\\\\n        require(block.timestamp > e.deadline);\\\\n        e.settled = true;\\\\n        claimable[e.depositor] += e.amount;\\\\n    }\\\\n\\\\n    function withdraw() external {\\\\n        uint256 amt = claimable[msg.sender];\\\\n        require(amt > 0);\\\\n        claimable[msg.sender] = 0;\\\\n        (bool ok,) = msg.sender.call{value: amt}(\\\\\\\"\\\\\\\");\\\\n        require(ok);\\\\n        emit Withdrawn(msg.sender, amt);\\\\n    }\\\\n}\\\\n\\\"\\n}\\n```\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1525,\"completion_tokens\":1025,\"total_tokens\":2550,\"cache_read_tokens\":0,\"cache_write_tokens\":0}}",
+  "durationMs": 13934,
+  "timedOut": false
+}
