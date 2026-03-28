@@ -128,7 +128,6 @@ Same pattern as AtomicPayForAccess: a second contract `ThresholdGatedDrainERC20`
 ThresholdGatedDrain/
 ├── docs/
 │   ├── ARCHITECTURE.md          ← this file
-│   ├── HARDENING-CHECKLIST.md   ← issues to fix during build
 │   └── PRODUCT-SPEC.md          ← use cases, revenue model, go-to-market
 ├── src/
 │   ├── ThresholdGatedDrainV2.sol        ← hardened ETH version
